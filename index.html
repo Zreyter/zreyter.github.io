@@ -117,14 +117,12 @@ dialog h2{font-size:clamp(25px,5vw,34px);margin:8px 0}
 #introQ img{aspect-ratio:1;width:min(66vw,42vh,325px);height:auto}
 #introQ strong{font:bold 32px Arial;letter-spacing:-1px}
 @media(max-width:640px){.logo img{width:52px;height:52px;margin:0 -8px}}
-#playQ54{display:block;margin:12px auto;padding:10px 16px;color:var(--ink);background:var(--bg);border:1px solid currentColor;border-radius:24px;cursor:pointer}
 .title{flex-wrap:wrap;gap:12px}.labLink{color:var(--mint);font-weight:600;font-size:16px}.labLink:hover{text-decoration:underline}
 </style>
 </head>
 <body>
 <script>
 (()=>{
- const reduced=matchMedia('(prefers-reduced-motion: reduce)')
  const src='/q54-z-1.5s.webp'
  function play(){
   if(document.getElementById('introQ'))return
@@ -169,13 +167,7 @@ dialog h2{font-size:clamp(25px,5vw,34px);margin:8px 0}
     start()
    }).catch(()=>{if(panel.isConnected)finish()})
  }
- if(reduced.matches){
-  const button=document.createElement('button')
-  button.id='playQ54'
-  button.textContent='Ver Q54'
-  button.onclick=play
-  document.addEventListener('DOMContentLoaded',()=>document.querySelector('main').prepend(button))
- }else play()
+ play()
 })()
 </script>
 <header id="inicio"><a class="logo" href="#inicio"><img src="/q54.png" alt="" width="68" height="68">zreyter</a>
