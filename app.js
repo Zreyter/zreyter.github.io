@@ -45,7 +45,7 @@ const labPages={
 }
 function card(x){
  const page=labPages[x[0]]
- const action=page ? '<a href="https://zreyter-lab.zralcachofa.chatgpt.site/'+page+'"' : '<button data-demo="'+data.indexOf(x)+'"'
+ const action=page ? '<a href="https://lab.zreyter.com/'+page+'"' : '<button data-demo="'+data.indexOf(x)+'"'
  const end=page ? '</a>' : '</button>'
  const i=data.indexOf(x)
  return '<article><details><summary><span class="num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+icons[i]+'"/></svg>'+x[1]+'</span><span class="name">'+x[0]+'</span><span class="desc">'+descriptions[i]+'</span><span class="tools">'+x[2].split(' · ').map(t=>'<i>'+t+'</i>').join('')+'</span></summary><div class="detail"><p>'+x[3]+'</p><p>'+x[4]+'</p></div></details>'+action+' class="demoBtn" aria-label="Probar demo de '+x[0]+'"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1L15 8 3 15Z"/></svg>Probar demo'+end+'</article>'
