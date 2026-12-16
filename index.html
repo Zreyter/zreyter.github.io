@@ -118,8 +118,6 @@ dialog h2{font-size:clamp(25px,5vw,34px);margin:8px 0}
 #introQ{position:fixed;inset:0;z-index:99;background:radial-gradient(ellipse at center,#ae63fd20,transparent 65%),var(--bg);color:var(--ink);display:grid;place-content:center;justify-items:center;gap:16px}
 #introQ img{width:min(66vw,42vh,325px);height:auto}
 #introQ strong{font:bold 32px Arial;letter-spacing:-1px}
-#introQ button{margin-top:14px;border:1px solid var(--rim);padding:9px 21px;border-radius:30px;color:var(--mint)}
-#introQ button:hover{background:var(--chip)}
 @media(max-width:640px){.logo img{width:52px;height:52px;margin:0 -8px}}
 @media(prefers-reduced-motion:reduce){#introQ{display:none}}
 </style>
@@ -127,11 +125,10 @@ dialog h2{font-size:clamp(25px,5vw,34px);margin:8px 0}
 <body>
 <script>
 (()=>{
- if(location.hash||matchMedia('(prefers-reduced-motion: reduce)').matches)return
- try{if(sessionStorage.getItem('q54-intro'))return}catch{}
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return
  const panel=document.createElement('div')
  panel.id='introQ'
- panel.innerHTML='<img alt="" width="640" height="640"><strong>zreyter</strong><button>Saltar intro →</button>'
+ panel.innerHTML='<img alt="" width="640" height="640"><strong>zreyter</strong>'
  const img=panel.querySelector('img')
  let timer,done=false
  function finish(){
@@ -142,18 +139,16 @@ dialog h2{font-size:clamp(25px,5vw,34px);margin:8px 0}
   panel.remove()
  }
  function key(e){if(e.key==='Escape'||e.key==='Tab')finish()}
- panel.querySelector('button').onclick=finish
  img.onerror=finish
  img.onload=()=>{
   if(done)return
   clearTimeout(timer)
-  timer=setTimeout(finish,5320)
+  timer=setTimeout(finish,2860)
  }
  timer=setTimeout(finish,7500)
  document.addEventListener('keydown',key)
  document.body.append(panel)
- try{sessionStorage.setItem('q54-intro','1')}catch{}
- img.src='/q54-ascenso.webp'
+ img.src='/q54-z-1.5s.webp'
  window.addEventListener('pagehide',finish,{once:true})
 })()
 </script>
