@@ -59,6 +59,7 @@ for(const label of ['Todos',...new Set(data.map(x=>x[1]))]){
   const filtered=data.filter(x=>label==='Todos'||x[1]===label)
   el('count').textContent=filtered.length+' de '+data.length
   el('work').innerHTML=filtered.map(card).join('')
+  window.updateThemeLinks()
  }
 }
 el('filters').firstChild.click()
@@ -89,21 +90,6 @@ function draw(){
  el('maze').innerHTML=s+'<g stroke="#ffbafa" fill="#ff86f7"><path d="M0 8v-39" stroke-width="2"/><circle cy="-31" r="13" opacity=".2"/><circle cy="-31" r="6" stroke="#e8fffb" stroke-width="2"/></g>'
 }
 el('next').onclick=generate;el('route').onclick=()=>{show=!show;el('route').textContent=show?'Ocultar ruta':'Mostrar ruta';el('route').setAttribute('aria-pressed',show);draw()};generate()
-
-const root=document.documentElement
-function themeInfo(){
- const light=root.dataset.theme==='light'
- const label=light?'Activar modo oscuro':'Activar modo claro'
- el('theme').title=label
- el('theme').setAttribute('aria-label',label)
- document.querySelector('meta[name=theme-color]').content=light?'#f9f6ff':'#0d0913'
-}
-el('theme').onclick=()=>{
- root.dataset.theme=root.dataset.theme==='light'?'dark':'light'
- try{localStorage.setItem('zreyter-theme',root.dataset.theme)}catch{}
- themeInfo()
-}
-themeInfo()
 
 const modal=el('demo')
 let selected=0
