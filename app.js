@@ -29,9 +29,21 @@ const icons=[
 'M7 6l-5 6 5 6M17 6l5 6-5 6M14 3l-4 18',
 'M8 6h8q5 0 6 12-1 4-6-2H8q-5 6-6 2Q3 6 8 6zM6 11h4m-2-2v4m7-1h.2m2-2h.2',
 'M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0']
+data.push(['Snort','Seguridad','Snort · TCP · UDP · ICMP','La demo presenta cuatro registros ficticios de tráfico de red y acceso a servicios.','Clasifica cada evento y compara tu decisión con las reglas del laboratorio.'])
+descriptions.push('Identifica alertas de red con ejemplos de DNS, SSH e ICMP.')
+icons.push('M12 2L3 6v6q0 6 9 10 9-4 9-10V6z M8 12l3 3 5-6')
+const labPages={
+ 'Excavadora IoT':'excavadora',
+ 'Monitoreo ambiental':'terrario',
+ 'Analizador de lenguaje':'analizador',
+ 'Snort':'snort'
+}
 function card(x){
+ const page=labPages[x[0]]
+ const action=page ? '<a href="https://zreyter-lab.zralcachofa.chatgpt.site/'+page+'"' : '<button data-demo="'+data.indexOf(x)+'"'
+ const end=page ? '</a>' : '</button>'
  const i=data.indexOf(x)
- return '<article><details><summary><span class="num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+icons[i]+'"/></svg>'+x[1]+'</span><span class="name">'+x[0]+'</span><span class="desc">'+descriptions[i]+'</span><span class="tools">'+x[2].split(' · ').map(t=>'<i>'+t+'</i>').join('')+'</span></summary><div class="detail"><p>'+x[3]+'</p><p>'+x[4]+'</p></div></details><button class="demoBtn" data-demo="'+i+'" aria-label="Probar demo de '+x[0]+'"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1L15 8 3 15Z"/></svg>Probar demo</button></article>'
+ return '<article><details><summary><span class="num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+icons[i]+'"/></svg>'+x[1]+'</span><span class="name">'+x[0]+'</span><span class="desc">'+descriptions[i]+'</span><span class="tools">'+x[2].split(' · ').map(t=>'<i>'+t+'</i>').join('')+'</span></summary><div class="detail"><p>'+x[3]+'</p><p>'+x[4]+'</p></div></details>'+action+' class="demoBtn" aria-label="Probar demo de '+x[0]+'"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1L15 8 3 15Z"/></svg>Probar demo'+end+'</article>'
 }
 for(const label of ['Todos',...new Set(data.map(x=>x[1]))]){
  const b=document.createElement('button')

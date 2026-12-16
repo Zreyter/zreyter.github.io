@@ -120,6 +120,7 @@ dialog h2{font-size:clamp(25px,5vw,34px);margin:8px 0}
 #introQ strong{font:bold 32px Arial;letter-spacing:-1px}
 @media(max-width:640px){.logo img{width:52px;height:52px;margin:0 -8px}}
 @media(prefers-reduced-motion:reduce){#introQ{display:none}}
+.title{flex-wrap:wrap;gap:12px}.labLink{color:var(--mint);font-weight:600;font-size:16px}.labLink:hover{text-decoration:underline}
 </style>
 </head>
 <body>
@@ -163,7 +164,7 @@ dialog h2{font-size:clamp(25px,5vw,34px);margin:8px 0}
 <div class="figure"><small>Laberinto interactivo · 15 × 15</small>
 <svg id="maze" viewBox="-310 -187 620 382" role="img" aria-label="Laberinto isométrico con una ruta desde la entrada hasta el centro"></svg>
 <div class="flex"><button id="route" aria-pressed="true">Ocultar ruta</button><button id="next">↻ Generar laberinto</button></div></div></section>
-<section class="section" id="proyectos"><div class="title"><h2>Proyectos</h2><small id="count" aria-live="polite"></small></div>
+<section class="section" id="proyectos"><div class="title"><h2>Proyectos</h2><a class="labLink" href="https://zreyter-lab.zralcachofa.chatgpt.site/">Zreyter Lab</a><small id="count" aria-live="polite"></small></div>
 <div class="filters" id="filters" role="group" aria-label="Filtrar proyectos"></div><div id="work"></div>
 <noscript>Activa JavaScript para explorar los proyectos y el laberinto.</noscript></section>
 <section class="section bio" id="perfil"><div><h2>Sobre mí</h2><br><small>Pachuca, Hidalgo · México</small></div><div>
@@ -177,4 +178,4 @@ dialog h2{font-size:clamp(25px,5vw,34px);margin:8px 0}
 <h2 id="project"></h2><p id="hint"></p><div id="play"></div>
 <div class="flex foot"><span>Simulación local · Datos de ejemplo</span><button id="reset">↻ Reiniciar</button></div>
 </dialog>
-<script src="app.js?v=3"></script></body></html>
+<script src="app.js?v=4"></script></body></html>
