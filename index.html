@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0d0913">
+<link rel="icon" type="image/png" sizes="512x512" href="/q54.png">
+<link rel="apple-touch-icon" href="/q54.png">
 <title>José Efren Quintanilla Morales | Zreyter</title>
 <meta name="description" content="Portafolio de José Efren Quintanilla Morales. Desarrollo web y móvil, IoT, redes y pruebas de software.">
 <script>
@@ -111,10 +113,51 @@ dialog h2{font-size:clamp(25px,5vw,34px);margin:8px 0}
 #scene pre{margin:0;font:15px/1.45 Consolas,monospace;white-space:pre-wrap}
 @media(max-width:640px){nav{gap:9px}#theme{width:36px;height:36px}.logo{font-size:19px}header{gap:8px}.pill{padding:7px 9px}.pad button{padding:8px}.demoBtn{margin-bottom:18px}}
 @media(max-width:395px){nav a:first-child{display:none}}
+
+.logo img{width:70px;height:70px;margin:0 -10px;object-fit:contain}
+#introQ{position:fixed;inset:0;z-index:99;background:radial-gradient(ellipse at center,#ae63fd20,transparent 65%),var(--bg);color:var(--ink);display:grid;place-content:center;justify-items:center;gap:16px}
+#introQ img{width:min(66vw,42vh,325px);height:auto}
+#introQ strong{font:bold 32px Arial;letter-spacing:-1px}
+#introQ button{margin-top:14px;border:1px solid var(--rim);padding:9px 21px;border-radius:30px;color:var(--mint)}
+#introQ button:hover{background:var(--chip)}
+@media(max-width:640px){.logo img{width:52px;height:52px;margin:0 -8px}}
+@media(prefers-reduced-motion:reduce){#introQ{display:none}}
 </style>
 </head>
 <body>
-<header id="inicio"><a class="logo" href="#inicio"><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="var(--mint)" d="M6 4H36L14 26H34L28 32H0L22 10H0Z"/></svg>zreyter</a>
+<script>
+(()=>{
+ if(location.hash||matchMedia('(prefers-reduced-motion: reduce)').matches)return
+ try{if(sessionStorage.getItem('q54-intro'))return}catch{}
+ const panel=document.createElement('div')
+ panel.id='introQ'
+ panel.innerHTML='<img alt="" width="640" height="640"><strong>zreyter</strong><button>Saltar intro →</button>'
+ const img=panel.querySelector('img')
+ let timer,done=false
+ function finish(){
+  if(done)return
+  done=true
+  clearTimeout(timer)
+  document.removeEventListener('keydown',key)
+  panel.remove()
+ }
+ function key(e){if(e.key==='Escape'||e.key==='Tab')finish()}
+ panel.querySelector('button').onclick=finish
+ img.onerror=finish
+ img.onload=()=>{
+  if(done)return
+  clearTimeout(timer)
+  timer=setTimeout(finish,5320)
+ }
+ timer=setTimeout(finish,7500)
+ document.addEventListener('keydown',key)
+ document.body.append(panel)
+ try{sessionStorage.setItem('q54-intro','1')}catch{}
+ img.src='/q54-ascenso.webp'
+ window.addEventListener('pagehide',finish,{once:true})
+})()
+</script>
+<header id="inicio"><a class="logo" href="#inicio"><img src="/q54.png" alt="" width="68" height="68">zreyter</a>
 <nav><a href="#proyectos">Proyectos</a><a href="#perfil">Sobre mí</a><a class="pill" href="https://www.linkedin.com/in/jose-efren-quintanilla-morales/">Contacto ↗</a><button id="theme" aria-label="Cambiar tema"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g><path class="moon" d="M21 14A9.3 9.3 0 0 1 10 3a9.4 9.4 0 1 0 11 11Z"/></svg></button></nav></header>
 <main>
 <section class="hero"><div>
