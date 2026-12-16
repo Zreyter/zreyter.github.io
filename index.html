@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0d0913">
+<link rel="preload" href="q54-f4fb3667.js" as="script"><meta name="theme-color" content="#0d0913">
 <link rel="icon" type="image/png" sizes="512x512" href="/q54.png">
 <link rel="apple-touch-icon" href="/q54.png">
 <title>José Efren Quintanilla Morales | Zreyter</title>
@@ -114,62 +114,14 @@ dialog h2{font-size:clamp(25px,5vw,34px);margin:8px 0}
 
 .logo img{width:70px;height:70px;margin:0 -10px;object-fit:contain}
 #introQ{position:fixed;inset:0;z-index:99;background:radial-gradient(ellipse at center,#ae63fd20,transparent 65%),var(--bg);color:var(--ink);display:grid;place-content:center;justify-items:center;gap:16px}
-#introQ img{aspect-ratio:1;width:min(66vw,42vh,325px);height:auto}
+#introQ svg{display:block;aspect-ratio:1;width:min(66vw,42vh,325px);height:auto}
 #introQ strong{font:bold 32px Arial;letter-spacing:-1px}
 @media(max-width:640px){.logo img{width:52px;height:52px;margin:0 -8px}}
 .title{flex-wrap:wrap;gap:12px}.labLink{color:var(--mint);font-weight:600;font-size:16px}.labLink:hover{text-decoration:underline}
 </style>
 </head>
 <body>
-<script>
-(()=>{
- const src='/q54-z-1.5s.webp'
- function play(){
-  if(document.getElementById('introQ'))return
-  const panel=document.createElement('div')
-  panel.id='introQ'
-  panel.innerHTML='<img alt="" width="640" height="640"><strong>zreyter</strong>'
-  const img=panel.querySelector('img')
-  const controller=new AbortController()
-  let url,timer
-  function finish(){
-   controller.abort()
-   clearTimeout(timer)
-   document.removeEventListener('keydown',key)
-   document.removeEventListener('visibilitychange',start)
-   window.removeEventListener('pagehide',finish)
-   panel.remove()
-   if(url)URL.revokeObjectURL(url)
-  }
-  function key(e){if(e.key==='Escape'||e.key==='Tab')finish()}
-  function start(){
-   if(document.hidden||!url||img.hasAttribute('src')||!panel.isConnected)return
-   requestAnimationFrame(()=>{
-    if(!panel.isConnected||document.hidden||img.hasAttribute('src'))return
-    img.src=url
-   })
-  }
-  panel.onclick=finish
-  document.addEventListener('keydown',key)
-  window.addEventListener('pagehide',finish)
-  document.addEventListener('visibilitychange',start)
-  document.body.append(panel)
-  img.onerror=finish
-  img.onload=()=>{timer=setTimeout(finish,2860)}
-  // Start playback only after the full WebP is available in a visible tab.
-  timer=setTimeout(finish,20000)
-  fetch(src,{signal:controller.signal,priority:'high'})
-   .then(response=>{if(!response.ok)throw Error();return response.blob()})
-   .then(blob=>{
-    if(!panel.isConnected)return
-    clearTimeout(timer)
-    url=URL.createObjectURL(blob)
-    start()
-   }).catch(()=>{if(panel.isConnected)finish()})
- }
- play()
-})()
-</script>
+<script src="q54-f4fb3667.js" data-label="<strong>zreyter</strong>"></script>
 <header id="inicio"><a class="logo" href="#inicio"><img src="/q54.png" alt="" width="68" height="68">zreyter</a>
 <nav><a href="#proyectos">Proyectos</a><a href="#perfil">Sobre mí</a><a class="pill" href="https://www.linkedin.com/in/jose-efren-quintanilla-morales/">Contacto ↗</a><button id="theme" aria-label="Cambiar tema"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g><path class="moon" d="M21 14A9.3 9.3 0 0 1 10 3a9.4 9.4 0 1 0 11 11Z"/></svg></button></nav></header>
 <main>
