@@ -33,6 +33,11 @@ data.push(['Snort','Seguridad','Snort · TCP · UDP · ICMP','La demo presenta c
 descriptions.push('Identifica alertas de red con ejemplos de DNS, SSH e ICMP.')
 icons.push('M12 2L3 6v6q0 6 9 10 9-4 9-10V6z M8 12l3 3 5-6')
 const labPages={
+ 'Papas Rex':'papas-rex',
+ 'Laberinto 3D':'laberinto',
+ 'Persecución 2D':'persecucion',
+ 'Escalamiento HTTP':'escalamiento',
+
  'Excavadora IoT':'excavadora',
  'Monitoreo ambiental':'terrario',
  'Analizador de lenguaje':'analizador',
