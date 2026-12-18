@@ -9,6 +9,8 @@
 <title>Jose Efren Quintanilla Morales | Zreyter</title>
 <meta name="description" content="Portafolio de Jose Efren Quintanilla Morales. Desarrollo web y móvil, IoT, redes y pruebas de software.">
 <script src="theme.js"></script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" media="print" onload="this.media='all'">
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:dark;--bg:#0d0913;--ink:#faf6ff;--mint:#c598ff;--muted:#c3b7d1;--line:#372944;--panel:#1d152a;--chip:#302143;--tag:#dcc5ff;--rim:#8353bd;--btn:#1c092f;--hover:#dfc6ff;scroll-behavior:smooth}
@@ -118,33 +120,223 @@ dialog h2{font-size:clamp(25px,5vw,34px);margin:8px 0}
 #introQ strong{font:bold 32px Arial;letter-spacing:-1px}
 @media(max-width:640px){.logo img{width:52px;height:52px;margin:0 -8px}}
 .title{flex-wrap:wrap;gap:12px}.labLink{color:var(--mint);font-weight:600;font-size:16px}.labLink:hover{text-decoration:underline}
+:root{--bg:#09090f;--panel:#14121e;--line:#302a42;--chip:#241c39;--mint:#bc98ff;--muted:#c2bbd1;--grad:#e59bff}
+:root[data-theme=light]{--bg:#faf9fe;--ink:#191525;--line:#e0daee;--mint:#6629bd;--grad:#9338b6;--chip:#f0eaff}
+body{font-family:Inter,Arial,sans-serif}
+:is(h1,h2,h3,.name,.logo){font-family:'Space Grotesk',Arial,sans-serif}
+.mono,small,.num,.tools i{font-family:'JetBrains Mono',monospace}
+h1{font-size:clamp(37px,4.55vw,64px);letter-spacing:-.06em}
+h1 span{background:linear-gradient(100deg,var(--mint) 25%,var(--grad));background-clip:text;color:transparent}
+.status{font-size:clamp(10px,.86vw,12px);letter-spacing:.07em}
+.hero{padding:clamp(44px,5vw,78px) 0;position:relative}
+.hero:before{content:'';position:absolute;inset:0;z-index:-1;background-image:radial-gradient(var(--rim) .75px,transparent 1px);background-size:22px 22px;opacity:.18;mask-image:linear-gradient(90deg,transparent 18%,black 62%,transparent)}
+.figure:before{background-color:#953aff0c}
+#progress{position:fixed;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,#8b5cf6,#d946ef);z-index:20;transform-origin:left;transform:scaleX(0)}
+#menu{display:none}
+#links,.actions a,#contacto{display:flex;align-items:center;gap:9px}
+#links{gap:28px}
+.actions{gap:22px}
+.cta{background:linear-gradient(112deg,#7433cd,#6325ba);color:white;box-shadow:0 6px 18px #7334e922}
+.actions .cta:hover{background:#5620a8;color:white}
+.cta b{background:white;color:#6826bc;border-radius:3px;padding:0 3px;line-height:18px}
+#featured{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;margin-top:30px}
+.feature,article{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.feature{display:grid;grid-template-columns:40% 1fr;align-items:stretch}
+.feature:first-child{grid-row:span 3;grid-template-columns:1fr;grid-template-rows:1fr auto}
+.feature>div{padding:19px 23px;align-self:center}
+.feature:first-child>div{padding:28px}
+.feature h3,.skills h3,.bio h3{font-size:22px;line-height:1.15;letter-spacing:-.035em;margin:5px 0 8px;color:var(--ink)}
+.feature:first-child h3{font-size:34px}
+.feature small{font-size:10px}
+.feature p,.skills,.bio>div:first-child,#contacto p{font-size:15px;color:var(--muted)}
+.feature div span,.more{display:block;font-size:14px;color:var(--mint);font-weight:600;margin-top:12px}
+.art{display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at center,#54338f77,transparent 80%),linear-gradient(135deg,#211735,#100e20)}
+.art:before{content:'';position:absolute;inset:0;background:linear-gradient(#baaaff12 1px,transparent 1px),linear-gradient(90deg,#baaaff12 1px,transparent 1px);background-size:24px 24px}
+.art svg{position:relative;width:94%;max-height:155px;filter:drop-shadow(0 6px 10px #07041666)}
+.feature:first-child svg{max-height:320px;width:90%}
+.feature:first-child .art:after{content:'◉    ESP8266    /    Wi-Fi';font:11px monospace;color:#d3baff;position:absolute;top:20px;left:22px;letter-spacing:1px}
+.feature:first-child .art{padding:38px 0 14px;min-height:260px}
+.feature:hover,article:hover,article:focus-within{border-color:var(--rim);box-shadow:0 12px 30px #7431d317}
+summary{padding:0 22px 16px;gap:9px;min-height:0}
+summary .art{margin:0 -22px 10px;height:150px}
+summary .art svg{max-height:134px}
+.num:after,details[open] .num:after{display:none}
+.tools{margin:0}.tools i{font-size:11px}
+.more{margin-top:2px}.more:after{content:'Ver detalles  +'}details[open] .more:after{content:'Ocultar detalles  −'}
+summary:focus-visible{outline-offset:-4px}
+.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:28px}
+.skills>div{border-left:2px solid var(--rim);padding-left:15px}
+.skills h3,.bio h3{font-size:18px}
+.bio h3{margin-top:22px}
+.bio small,#contacto p{display:block;margin-top:13px}
+#contacto{justify-content:space-between;flex-wrap:wrap}
+#contacto .actions{margin:0}
+#contacto h2{margin-top:6px}
+@media(prefers-reduced-motion:no-preference){
+article,.feature,.art svg,#maze,body{transition:transform .28s ease,background-color .22s,color .22s,border-color .22s,box-shadow .22s}
+#maze{transform:perspective(820px) rotateY(var(--tilt,0deg))}
+:is(.feature,article):is(:hover,:focus-within,:active) .art svg{transform:scale(1.045)}
+:is(.feature,article):is(:hover,:focus-within,:active) .flow{animation:packet 1.4s linear infinite}
+.boom{transform-origin:179px 124px;transition:transform .4s}
+:is(.feature,article):is(:hover,:focus-within,:active) .boom{transform:rotate(-5deg)}
+@keyframes packet{to{stroke-dashoffset:-80}}
+@keyframes appear{from{opacity:0;transform:translateY(9px)}}
+article{animation:appear .3s ease-out}
+@media(hover:hover){.feature:hover,article:hover,.actions a:hover{transform:translateY(-3px)}}
+}
+@media(max-width:1050px){.actions{gap:15px;font-size:14px}.skills{grid-template-columns:1fr 1fr}#featured{grid-template-columns:1fr 1.2fr}.feature>div{padding:15px}.feature h3{font-size:20px}}
+@media(max-width:820px){
+h1{font-size:clamp(30px,8.6vw,62px)}
+#featured{grid-template-columns:1fr 1fr}
+.feature,.feature:first-child{grid-row:auto;grid-template-columns:1fr;grid-template-rows:175px auto}
+.feature:first-child .art{min-height:0;padding:5px}
+.feature:first-child .art:after{display:none}
+.feature:first-child svg{max-height:160px}
+.feature:first-child h3{font-size:22px}
+.feature>div,.feature:first-child>div{padding:20px;align-self:start}
+header{position:relative;z-index:5}
+#menu{display:block;font-size:23px;width:42px;height:42px;order:3}
+#links{display:none;position:absolute;right:0;top:90%;background:var(--panel);padding:12px;border:1px solid var(--line);border-radius:14px;box-shadow:0 16px 48px #13092122}
+#menu[aria-expanded=true]+#links{display:grid;gap:0}
+#links a{display:block;padding:12px 24px;font-size:15px}
+.filters{flex-wrap:nowrap;overflow-x:auto;padding:6px;margin:16px -6px;scrollbar-width:thin}
+.filters button{flex:none;min-height:42px}
+}
+@media(max-width:640px){
+#featured,.skills{grid-template-columns:1fr}
+.feature{grid-template-columns:38% 1fr;grid-template-rows:auto}
+.feature:first-child{grid-template-rows:210px auto}
+.feature:first-child svg{max-height:194px}
+.feature>div{padding:14px}.feature p{font-size:14px}.feature h3{font-size:18px;overflow-wrap:anywhere}
+.status{font-size:10px;letter-spacing:.04em;gap:6px}.status:before{width:12px;flex:none}
+.actions{gap:14px;font-size:13px}.actions a{gap:6px}.cta{padding:12px}
+#contacto{gap:22px}.hero{gap:28px;padding:34px 0}
+nav{gap:5px}.figure button{min-height:42px}.title h2{font-size:30px}
+#theme{width:40px;height:40px}.logo img{margin:0 -9px}
+}
+@media(max-width:380px){nav .pill{display:none}.actions{gap:10px}.feature{grid-template-columns:1fr;grid-template-rows:140px auto}.actions a{font-size:12px}}
+.tools i{display:inline-flex;align-items:center;gap:5px}
+.tools img{object-fit:contain}
+@media(max-width:820px){.hero,.bio{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){#work{grid-template-columns:minmax(0,1fr)}}
+@media(forced-colors:active){h1 span{color:CanvasText}}
 </style>
 </head>
 <body>
 <script src="q54-f4fb3667.js" data-label="<strong>zreyter</strong>"></script>
-<header id="inicio"><a class="logo" href="#inicio"><img src="/q54.png" alt="" width="68" height="68">zreyter</a>
-<nav><a href="#proyectos">Proyectos</a><a href="#perfil">Sobre mí</a><a class="pill" href="https://www.linkedin.com/in/jose-efren-quintanilla-morales/">Contacto ↗</a><button id="theme" aria-label="Cambiar tema"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g><path class="moon" d="M21 14A9.3 9.3 0 0 1 10 3a9.4 9.4 0 1 0 11 11Z"/></svg></button></nav></header>
+<div id="progress" aria-hidden="true"></div><header id="inicio"><a class="logo" href="#inicio"><img src="/q54.png" alt="" width="68" height="68">zreyter</a>
+<nav><button id="menu" aria-label="Menú" aria-expanded="false" aria-controls="links">☰</button><div id="links"><a href="#proyectos">Proyectos</a><a href="#perfil">Sobre mí</a><a href="https://lab.zreyter.com/">Zreyter Lab ↗</a></div><a class="pill" href="#contacto">Contacto</a><button id="theme" aria-label="Cambiar tema"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g><path class="moon" d="M21 14A9.3 9.3 0 0 1 10 3a9.4 9.4 0 1 0 11 11Z"/></svg></button></nav></header>
 <main>
 <section class="hero"><div>
-<div class="mono status">Desarrollo de software · IoT</div>
+<div class="mono status">Desarrollo de software · Redes · IoT · Seguridad</div>
 <h1>Jose Efren<br><span>Quintanilla Morales</span></h1>
-<p class="intro">Desarrollo aplicaciones web y móviles que conectan dispositivos con servicios en la nube. Me gusta <strong>encontrar fallas y debilidades de seguridad</strong> en sitios web y aplicaciones, entender por qué ocurren y buscar cómo corregirlas.</p>
-<div class="actions"><a class="cta" href="#proyectos">Ver proyectos <span aria-hidden="true">↓</span></a><a href="./CV_Jose_Efren_Publico.pdf" download="CV_Jose_Efren_Quintanilla_Morales.pdf" type="application/pdf">Descargar CV <span aria-hidden="true">↓</span></a><a href="https://github.com/Zreyter">GitHub ↗</a></div></div>
+<p class="intro">Desarrollo aplicaciones web y móviles, conecto dispositivos a la nube y pruebo la seguridad de sistemas y redes.</p>
+<div class="actions"><a class="cta" href="#destacados">Ver proyectos <span aria-hidden="true">↓</span></a><a href="./CV_Jose_Efren_Publico.pdf" download="CV_Jose_Efren_Quintanilla_Morales.pdf" type="application/pdf"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Descargar CV</a><a href="https://github.com/Zreyter"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1a11 11 0 0 0-3.5 21.4c.6.1.8-.2.8-.5v-2c-3.1.7-3.8-1.3-3.8-1.3-.6-1.4-1.4-1.8-1.4-1.8-1.2-.8.1-.8.1-.8 1.2.1 1.9 1.3 1.9 1.3 1.1 1.9 2.8 1.4 3.4 1 .1-.8.4-1.3.8-1.6-2.5-.3-5.1-1.2-5.1-5.5 0-1.2.4-2.2 1.1-3-.1-.3-.5-1.5.1-3 0 0 .9-.3 3.1 1.1a11 11 0 0 1 5.7 0C17.3 4.9 18.2 5.2 18.2 5.2c.6 1.5.2 2.7.1 3 .7.8 1.1 1.8 1.1 3 0 4.3-2.6 5.2-5.1 5.5.5.4.8 1.1.8 2.2v3c0 .3.2.6.8.5A11 11 0 0 0 12 1"/></svg>GitHub</a></div></div>
 <div class="figure"><small>Laberinto interactivo · 15 × 15</small>
 <svg id="maze" viewBox="-310 -187 620 382" role="img" aria-label="Laberinto isométrico con una ruta desde la entrada hasta el centro"></svg>
 <div class="flex"><button id="route" aria-pressed="true">Ocultar ruta</button><button id="next">↻ Generar laberinto</button></div></div></section>
-<section class="section" id="proyectos"><div class="title"><h2>Proyectos</h2><a class="labLink" href="https://lab.zreyter.com/">Zreyter Lab</a><small id="count" aria-live="polite"></small></div>
+<section class="section" id="destacados"><div class="title"><h2>Proyectos destacados</h2><a href="#proyectos" class="labLink">Ver los 15 proyectos ↓</a></div>
+<div id="featured"></div></section>
+<section class="section" id="proyectos"><div class="title"><h2>Todos los proyectos</h2><small id="count" aria-live="polite"></small></div>
 <div class="filters" id="filters" role="group" aria-label="Filtrar proyectos"></div><div id="work"></div>
 <noscript>Activa JavaScript para explorar los proyectos y el laberinto.</noscript></section>
-<section class="section bio" id="perfil"><div><h2>Sobre mí</h2><br><small>Pachuca, Hidalgo · México</small></div><div>
+<section class="section" id="stack"><h2>Tecnologías y herramientas</h2>
+<div class="skills"><div><h3>Software</h3>Python · FastAPI · JavaScript · PHP · C# · MySQL</div><div><h3>Redes y seguridad</h3>Cisco Packet Tracer · OSPF · IPv4/IPv6 · Snort</div><div><h3>Infraestructura</h3>AWS · EC2 · RDS · Linux · Nginx</div><div><h3>Electrónica e IoT</h3>STM32 · ESP8266 · ESP32 · VHDL</div></div></section>
+<section class="section bio" id="perfil"><div><h2>Sobre mí</h2><small>Pachuca, Hidalgo · México</small>
+<h3>Ingeniería en Sistemas Computacionales</h3>Instituto Tecnológico de Pachuca<br>Especialidad en Redes de Telecomunicación
+<h3>Credenciales e idiomas</h3>AWS Academy Graduate · Cloud Foundations<br>EnglishScore Core Skills · B1 (MCER)</div><div>
 <p>Cuando pruebo una aplicación, me interesa lo que pasa fuera del recorrido habitual. ¿Qué ocurre si llega un dato inesperado? ¿Y si se pierde la conexión justo después de enviar una orden?</p>
 <p>En la excavadora IoT separé el envío de cada orden de la confirmación de la placa. Así puedo distinguir entre lo que pidió el usuario y lo que confirmó el dispositivo.</p>
 <p>También me interesa la seguridad web. Me gusta reproducir errores en entornos autorizados, documentar su impacto y comprobar si la solución funciona.</p></div></section>
-</main>
+<section class="section" id="contacto"><div><small>Contacto</small><h2>¿Hablamos?</h2><p>Busco una residencia profesional a partir de enero de 2027.</p></div>
+<div class="actions"><a class="cta" href="https://www.linkedin.com/in/jose-efren-quintanilla-morales/"><b aria-hidden="true">in</b>LinkedIn ↗</a><a href="https://github.com/Zreyter"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1a11 11 0 0 0-3.5 21.4c.6.1.8-.2.8-.5v-2c-3.1.7-3.8-1.3-3.8-1.3-.6-1.4-1.4-1.8-1.4-1.8-1.2-.8.1-.8.1-.8 1.2.1 1.9 1.3 1.9 1.3 1.1 1.9 2.8 1.4 3.4 1 .1-.8.4-1.3.8-1.6-2.5-.3-5.1-1.2-5.1-5.5 0-1.2.4-2.2 1.1-3-.1-.3-.5-1.5.1-3 0 0 .9-.3 3.1 1.1a11 11 0 0 1 5.7 0C17.3 4.9 18.2 5.2 18.2 5.2c.6 1.5.2 2.7.1 3 .7.8 1.1 1.8 1.1 3 0 4.3-2.6 5.2-5.1 5.5.5.4.8 1.1.8 2.2v3c0 .3.2.6.8.5A11 11 0 0 0 12 1"/></svg>GitHub ↗</a></div></section></main>
 <footer><span>© 2026 Jose Efren Quintanilla Morales</span><div class="flex"><a href="https://www.linkedin.com/in/jose-efren-quintanilla-morales/">LinkedIn ↗</a><a href="#inicio">Volver arriba ↑</a></div></footer>
 <dialog id="demo" aria-labelledby="project">
 <div class="flex"><small>Demo interactiva</small><button id="close" aria-label="Cerrar demostración" autofocus>×</button></div>
 <h2 id="project"></h2><p id="hint"></p><div id="play"></div>
 <div class="flex foot"><span>Simulación local · Datos de ejemplo</span><button id="reset">↻ Reiniciar</button></div>
 </dialog>
-<script src="app.js?v=lab14"></script></body></html>
+<script src="app.js?v=lab14"></script><script>
+(()=>{
+const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
+const label=(x,y,t,c='#faf7ff',size=12)=>`<text x="${x}" y="${y}" font-family="monospace" fill="${c}" font-size="${size}" text-anchor="middle" stroke="none">${t}</text>`
+const dot=(x,y,r=5,c='#b48aff')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`
+const box=(x,y,w,h,c='#2c2350',r=6)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" rx="${r}"/>`
+const lineArt=(d,c='#ba99ff',w=2)=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="none"/>`
+const track=`<rect width="147" height="36" rx="18" fill="#171329" stroke="#554a70" stroke-width="5" stroke-dasharray="5 2"/>${box(7,6,133,24,'#3f3855',12)}${repeat(6,i=>dot(18+i*22,18,10,'#19142c')+dot(18+i*22,18,6,'#827990')+dot(18+i*22,18,3,'#363046'))}`
+const machine=`<ellipse cx="185" cy="194" rx="169" ry="14" fill="#070516" opacity=".6"/>
+<g transform="translate(43 149)">${track}</g>${box(74,135,115,31,'#251d3c')}
+<path fill="#b25b14" d="M26 104l24-10 143 27 10 19-15 12H52l-26-12Z"/>
+<path fill="#ffb635" d="M26 104h73v28h94v13H44l-18-10Z"/>${box(33,109,53,19,'#372c41',3)}
+${repeat(7,i=>lineArt('M'+(40+i*6)+' 112v13','#928398',2))}
+<path d="M96 131V61h55l21 70Z" fill="#221c35" stroke="#786b83" stroke-width="3"/>
+<path d="M103 69h22v45h-22Zm27 0h17l13 45h-30Z" fill="#ad92ff"/>
+<path d="M103 71h22l-22 24Zm27 0h16l3 11-19 20Z" fill="#ded5ff"/>
+${box(93,56,62,8,'#ffc34a',2)}${box(101,50,10,6,'#ff8249',2)}
+<g transform="translate(56 160)">${track}</g>
+<g class="boom">
+${lineArt('M175 125 187 64 255 25 299 135','#a75d22',22)}
+${lineArt('M179 125 191 64 255 25 303 132','#ffc448',16)}
+${lineArt('M187 60 254 20 279 19 302 123','#fff0bf',3)}
+${lineArt('M150 125 196 67M262 46l-7 64 43 20','#cec0dc',5)}
+${lineArt('M150 125 176 92M262 46l-5 39','#796a8c',9)}
+${dot(179,124,10,'#312540')}${dot(179,124,5,'#ffe597')}${dot(255,25,6,'#463549')}
+<path d="M290 122l19 4 12 32q-1 29-27 30l-48-6 27-15Z" fill="#665975" stroke="#beb3d0" stroke-width="2"/>
+<path d="M295 133l12 22-11 20-50 7 27-15Z" fill="#282139"/>${dot(299,134,4,'#ffce64')}</g>`
+const net=(root,nodes)=>`<g stroke-linejoin="round">${nodes.map((t,i)=>{
+const x=52+i*128
+return lineArt('M180 47V72H'+x+'V106','#795db1',3)+`<path d="M180 47V72H${x}V106" fill="none" stroke="#96f3e0" stroke-width="3" stroke-dasharray="9 31" class="flow"/>`+box(x-42,99,84,34)+label(x,120,t)
+}).join('')}${box(128,15,104,34,'#7748d5')}${label(180,36,root)}</g>`
+const chart=label(67,39,'24.6 °C','#d2bcff',20)+label(290,39,'55 %','#7ce7d9',20)+lineArt('M20 64H340M20 92H340M20 120H340','#463366',1)+lineArt('M20 116 58 97 91 105 128 69 176 77 205 54 239 71 287 64 336 80','#b990ff',4)+lineArt('M20 93 58 110 91 89 128 99 176 118 205 94 239 104 287 99 336 122','#77e6d8',3)+dot(336,80)+dot(336,122,5,'#77e6d8')
+const previews=[machine,
+repeat(3,i=>box(51,15+i*43,258,36)+label(133,37+i*43,['Papas fritas','Plátanos fritos','Salchipapas'][i])+label(252,37+i*43,['$40','$35','$60'][i],'#ffd37c')),
+'<path d="M0 0H360L220 42H140ZM0 150H360L220 108H140Z" fill="#37295d"/>'+repeat(5,i=>lineArt('M'+i*30+' 0V150M'+(360-i*30)+' 0V150','#7853b3',2))+box(141,42,78,66,'#100c24',0)+dot(180,85,11,'#ffd260'),
+net('API · SSE',['Cliente 1','Cliente 2','Cliente 3']),net('AWS · ALB',['EC2 01','EC2 02','EC2 03']),chart,net('Expresión',['2','+','3 × 4']),
+repeat(9,i=>box(39+32*i,60,24,24,i===0?'#ff87ab':i===8?'#6ce5b9':'#503b80'))+lineArt('M51 72h253','#f6c8ff',2),
+lineArt('M0 55L360 85M76 0L98 150M225 0L180 150M290 0L320 150','#443365',16)+dot(203,70,42,'#9661fb44')+dot(203,70,18)+dot(203,70,7,'#fff'),
+repeat(3,i=>box(35,15+43*i,290,34)+dot(57,32+43*i,4,i===1?'#ff91ab':'#6be4cf')+label(103,36+i*43,['DNS','SSH','ICMP'][i])+lineArt('M145 '+(32+i*43)+'h33l7 -9 8 17 10 -26 9 28 9 -10h77',i===1?'#ff91ab':'#6be4cf',2)),
+net('OSPF',['VLAN 60','VLAN 70','VLAN 80']),
+repeat(3,i=>box(46,19+41*i,265/(1<<i),30,['#7748d5','#573aa1','#3e3067'][i])+label(78,39+41*i,'/'+(25+i))),
+box(36,19,288,112)+label(180,51,'GET   /sucursales','#9de8dc',16)+label(180,96,'200 OK','#c4a5ff',22),
+net('ISP · /14',['DHCP','DNS','Web']),
+repeat(4,i=>lineArt('M18 '+(36+i*30)+('h'+(18<<i)+'v-18h'+(18<<i)+'v18').repeat(9>>i),i%2?'#9beedc':'#c694ff',2))]
+function art(i){
+ return `<span class="art art${i}" aria-hidden="true"><svg viewBox="0 0 360 ${i?150:210}">${previews[i]}</svg></span>`
+}
+el('featured').innerHTML=[0,13,5,9].map(i=>{
+ const [title,cat]=data[i]
+ return `<a class="feature" href="https://lab.zreyter.com/${labPages[title]}">${art(i)}<div><small>${cat}</small><h3>${title}</h3><p>${['Controla la excavadora desde el navegador y sigue sus movimientos en 3D.', 'Planificación de red para 235,000 hogares.', 'Monitoreo ambiental en tiempo real.', 'Análisis de alertas de tráfico de red.'][[0,13,5,9].indexOf(i)]}</p><span>Probar demo ↗</span></div></a>`
+}).join('')
+window.updateThemeLinks()
+const logos={Python:"python",FastAPI:"fastapi",Android:"android",MySQL:"mysql",PHP:"php",JavaScript:"javascript",C:"c","C#":"csharp"}
+function enhance(){
+ for(const summary of document.querySelectorAll('#work summary')){
+ const i=data.findIndex(x=>x[0]===summary.querySelector('.name').textContent)
+ if(i<0||summary.querySelector('.art'))continue
+ summary.insertAdjacentHTML('afterbegin',art(i))
+ for(const chip of summary.querySelectorAll(".tools i")){
+ const icon=logos[chip.textContent];if(!icon)continue
+ const img=new Image(14,14);img.alt="";img.loading="lazy";img.onerror=()=>img.remove();img.src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/"+icon+"/"+icon+"-original.svg";chip.prepend(img)
+ }
+ summary.insertAdjacentHTML('beforeend','<span class="more"></span>')
+ }
+}
+enhance()
+el('filters').addEventListener('click',enhance)
+const menu=el('menu')
+function toggle(open){menu.setAttribute('aria-expanded',open);menu.textContent=open?'×':'☰'}
+document.addEventListener('click',e=>toggle(menu.contains(e)&&menu.getAttribute('aria-expanded')==='false'))
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){toggle(false);menu.focus()}})
+function progress(){el('progress').style.transform='scaleX('+scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+')'}
+addEventListener('scroll',progress,{passive:true})
+new ResizeObserver(progress).observe(document.body)
+const fig=document.querySelector('.figure')
+fig.onpointermove=e=>{
+ if(e.pointerType!=='mouse')return
+ const b=fig.getBoundingClientRect()
+ fig.style.setProperty('--tilt',((e.clientX-b.left)/b.width-.5)*11+'deg')
+}
+fig.onpointerleave=()=>fig.style.removeProperty('--tilt')
+})()
+
+</script></body></html>
