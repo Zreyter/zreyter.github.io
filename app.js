@@ -5,9 +5,9 @@ const data=[
 ['Laberinto 3D','Gráficos','Three.js · WebGL · JavaScript','En equipo desarrollamos un juego con un laberinto diferente en cada partida, monedas, colisiones y un enemigo que patrulla el escenario.','La ilustración interactiva de arriba reproduce el principio del generador. La prueba del proyecto comprobó que se podía llegar al centro y a todos los pasillos en 100 mapas.'],
 ['Usuarios y notificaciones','Web','C# · ASP.NET Web API · MySQL','Implementé operaciones de alta, consulta, edición y baja de usuarios y un canal de eventos SSE que permite recibir notificaciones sin consultar repetidamente el servidor.','Este prototipo requiere actualizar el almacenamiento de contraseñas antes de un despliegue real.'],
 ['Escalamiento HTTP','Infraestructura','AWS · EC2 · ALB · Python','Diseñé un laboratorio para comparar una instancia EC2 con tres detrás de un balanceador. Una ruta identifica el servidor que responde y otra comprueba su disponibilidad.','Probé localmente nueve combinaciones de nodo y ruta. Para comparar rendimiento en la nube se requieren mediciones adicionales.'],
-['Monitoreo ambiental','IoT','STM32 · C · USART','Programé la lectura de temperatura, humedad y distancia junto con señales de lluvia e infrarrojo. El microcontrolador transmite una trama serial a 115200 baudios.','El proyecto documenta la configuración de pines, los temporizadores y el formato de las lecturas.'],
+['Terrario STM32','IoT','STM32 · C · PyQt5 · UART','Programé un STM32 para medir temperatura, humedad, luz y distancia y detectar movimiento. El microcontrolador envía las lecturas por puerto serial a 115200 baudios.','La aplicación de escritorio grafica los datos, permite configurar alertas y exporta el historial a CSV. La demo simula cuatro sensores y permite ajustar el límite de temperatura.'],
 ['Analizador de lenguaje','Software','Python · PLY','Reconstruí parte de un analizador sintáctico con PLY. Convierte símbolos codificados en un árbol que representa declaraciones, expresiones y estructuras de control.','Seis pruebas cubren precedencia, agrupación, bloques, texto y detección de errores.'],
-['Persecución 2D','Gráficos','Python · Pygame','Los enemigos cambian de movimiento aleatorio a persecución según la distancia al jugador. El desplazamiento usa vectores y evita los obstáculos.','Tres pruebas verifican el acercamiento, el bloqueo y el caso en que el jugador y un enemigo comparten posición.'],
+['Persecución 2D','Gráficos','Python · Pygame · A*','Los enemigos patrullan el mapa y usan el algoritmo A* para rodear obstáculos cuando detectan al jugador.','El juego en Python incluye ataques y un jefe final. En la adaptación web debes recoger ocho monedas sin perder las tres vidas.'],
 ['TrackPet','Investigación','ESP32 · BLE · Android · PHP','Participé en la investigación y estructuré la memoria técnica de un sistema colaborativo para reportar mascotas extraviadas.','El equipo verificó un avistamiento manual en red local. La detección automática por Bluetooth y la autonomía del collar siguen pendientes de validación.']]
 const descriptions=[
 'Control remoto de una excavadora desde el navegador y un mando Android.',
@@ -15,7 +15,7 @@ const descriptions=[
 'Un escenario distinto en cada partida, con monedas y un enemigo que patrulla los pasillos.',
 'API que avisa al cliente cuando cambia la información de los usuarios.',
 'Comparación de servidores en AWS con y sin balanceador de carga.',
-'Lectura de sensores ambientales y transmisión de datos por puerto serial.',
+'Gráficas en tiempo real, alertas de temperatura y exportación a CSV.',
 'De una secuencia de símbolos a un árbol de sintaxis en Python.',
 'Enemigos que detectan al jugador y cambian de rumbo para perseguirlo.',
 'Propuesta colaborativa para localizar mascotas mediante reportes de avistamientos.']
@@ -39,10 +39,19 @@ const labPages={
  'Escalamiento HTTP':'escalamiento',
 
  'Excavadora IoT':'excavadora',
- 'Monitoreo ambiental':'terrario',
+ 'Terrario STM32':'terrario',
  'Analizador de lenguaje':'analizador',
  'Snort':'snort'
 }
+function addProject(slug,project,description,icon){
+ data.push(project)
+ descriptions.push(description)
+ icons.push(icon)
+ labPages[project[0]]=slug
+}
+addProject('redes',['Red empresarial','Redes','Cisco Packet Tracer · OSPF · VLAN · DHCP','Configuré subinterfaces 802.1Q para las VLAN 60, 70 y 80, con asignación de direcciones por DHCP y anuncios OSPF en el área 0.','La simulación permite comparar una entrega local, una entre VLAN y otra hacia una sede remota al interrumpir la troncal o retirar una ruta.'],'Explora cómo viaja un paquete entre VLAN y hacia otra sede.','M9 3h6v5H9zM12 8v5M5 16v-3h14v3M2 16h6v5H2zM16 16h6v5h-6z')
+addProject('subredes',['Subredes con VLSM','Redes','IPv4 · CIDR · VLSM','Planifiqué el direccionamiento IPv4 por áreas de un edificio a partir de sus necesidades de hosts.','La calculadora interactiva asigna primero las subredes más grandes y muestra los rangos utilizables y la dirección de broadcast de cada área.'],'Distribuye una red IPv4 entre aulas, laboratorio y oficinas.','M3 3h18v6H3zM3 12h11v4H3zM3 19h6v3H3z')
+addProject('cine',['API de cines','Web','C# · ASP.NET Web API · MySQL · AWS','En equipo desarrollamos una API REST para registrar y consultar sucursales de cine. Una vista ordena los resultados y un procedimiento almacenado detecta duplicados por nombre o URL.','La demo reproduce las operaciones GET y POST con datos ficticios y muestra los códigos que devuelve el procedimiento.'],'Registra sucursales y comprueba cómo se detectan datos duplicados.','M3 4h18v16H3zM3 9h18M7 4l3 5m3-5 3 5M10 12v5l5-2.5z')
 function card(x){
  const page=labPages[x[0]]
  const action=page ? '<a href="https://lab.zreyter.com/'+page+'"' : '<button data-demo="'+data.indexOf(x)+'"'
