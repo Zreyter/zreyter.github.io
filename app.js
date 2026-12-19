@@ -10,12 +10,12 @@ const data=[
 ['Persecución 2D','Gráficos','Python · Pygame · A*','Los enemigos patrullan el mapa y usan el algoritmo A* para rodear obstáculos cuando detectan al jugador.','En la demo puedes ajustar el número de enemigos y rocas. Apunta al moverte y pulsa Espacio para atacar. Cada diez puntos puede aparecer un jefe.'],
 ['TrackPet','Investigación','ESP32 · BLE · Android · PHP','Participé en la investigación y estructuré la memoria técnica de un sistema colaborativo para reportar mascotas extraviadas.','El equipo verificó un avistamiento manual en red local. La detección automática por Bluetooth y la autonomía del collar siguen pendientes de validación.']]
 const descriptions=[
-'Control remoto de una excavadora desde el navegador y un mando Android.',
+'Control de una excavadora con 13 comandos y confirmación de la placa por WebSocket.',
 'Pedidos en línea con carrito y administración de ventas para un negocio de comida.',
 'Un escenario distinto en cada partida, con monedas y un enemigo que patrulla los pasillos.',
 'API que avisa al cliente cuando cambia la información de los usuarios.',
-'Comparación de servidores en AWS con y sin balanceador de carga.',
-'Gráficas en tiempo real, alertas de temperatura y exportación a CSV.',
+'Un servidor frente a tres con balanceador de carga. Nueve casos verificados en local.',
+'Cuatro gráficas en tiempo real, alertas de temperatura y exportación a CSV.',
 'De una secuencia de símbolos a un árbol de sintaxis en Python.',
 'Enemigos que detectan al jugador y cambian de rumbo para perseguirlo.',
 'Propuesta colaborativa para localizar mascotas mediante reportes de avistamientos.']
@@ -49,10 +49,10 @@ function addProject(slug,project,description,icon){
  icons.push(icon)
  labPages[project[0]]=slug
 }
-addProject('redes',['Red empresarial','Redes','Cisco Packet Tracer · OSPF · VLAN · DHCP','Configuré subinterfaces 802.1Q para las VLAN 60, 70 y 80, con asignación de direcciones por DHCP y anuncios OSPF en el área 0.','Sigue el paquete etapa por etapa y compara el historial de entregas antes y después de desactivar la troncal o retirar la ruta OSPF.'],'Explora cómo viaja un paquete entre VLAN y hacia otra sede.','M9 3h6v5H9zM12 8v5M5 16v-3h14v3M2 16h6v5H2zM16 16h6v5h-6z')
+addProject('redes',['Red empresarial','Redes','Cisco Packet Tracer · OSPF · VLAN · DHCP','Configuré subinterfaces 802.1Q para las VLAN 60, 70 y 80, con asignación de direcciones por DHCP y anuncios OSPF en el área 0.','Sigue el paquete etapa por etapa y compara el historial de entregas antes y después de desactivar la troncal o retirar la ruta OSPF.'],'Conexión de tres VLAN con una sede remota mediante OSPF y una troncal 802.1Q.','M9 3h6v5H9zM12 8v5M5 16v-3h14v3M2 16h6v5H2zM16 16h6v5h-6z')
 addProject('subredes',['Subredes con VLSM','Redes','IPv4 · CIDR · VLSM','Planifiqué el direccionamiento IPv4 por áreas de un edificio a partir de sus necesidades de hosts.','La calculadora interactiva asigna primero las subredes más grandes y muestra los rangos utilizables y la dirección de broadcast de cada área.'],'Distribuye una red IPv4 entre aulas, laboratorio y oficinas.','M3 3h18v6H3zM3 12h11v4H3zM3 19h6v3H3z')
 addProject('cine',['API de cines','Web','C# · ASP.NET Web API · MySQL · AWS','En equipo desarrollamos una API REST para registrar y consultar sucursales de cine. Una vista ordena los resultados y un procedimiento almacenado detecta duplicados por nombre o URL.','La demo reproduce las operaciones GET y POST con datos ficticios y muestra los códigos que devuelve el procedimiento.'],'Registra sucursales y comprueba cómo se detectan datos duplicados.','M3 4h18v16H3zM3 9h18M7 4l3 5m3-5 3 5M10 12v5l5-2.5z')
-addProject('isp',['Infraestructura ISP','Redes','Cisco Packet Tracer · IPv4 · DHCP · DNS','Planifiqué el direccionamiento de un proveedor de internet para 235,000 hogares. Con una IP por hogar y 100 reservadas para infraestructura, el bloque /14 deja 27,042 direcciones útiles libres.','La demo usa direcciones privadas. Cambia la demanda y comprueba cómo afectan las fallas de DHCP, DNS y del servidor web a cuatro hogares de ejemplo.'],'Calcula la capacidad de un proveedor y prueba el acceso de sus clientes.','M12 3v18M8 21h8M8 7a6 6 0 0 0 0 8M16 7a6 6 0 0 1 0 8M5 4a10 10 0 0 0 0 14M19 4a10 10 0 0 1 0 14M11 11h2')
+addProject('isp',['Infraestructura ISP','Redes','Cisco Packet Tracer · IPv4 · DHCP · DNS','Planifiqué el direccionamiento de un proveedor de internet para 235,000 hogares. Con una IP por hogar y 100 reservadas para infraestructura, el bloque /14 deja 27,042 direcciones útiles libres.','La demo usa direcciones privadas. Cambia la demanda y comprueba cómo afectan las fallas de DHCP, DNS y del servidor web a cuatro hogares de ejemplo.'],'Direccionamiento IPv4 para 235,000 hogares con un bloque /14 y servicios DHCP, DNS y web.','M12 3v18M8 21h8M8 7a6 6 0 0 0 0 8M16 7a6 6 0 0 1 0 8M5 4a10 10 0 0 0 0 14M19 4a10 10 0 0 1 0 14M11 11h2')
 addProject('fpga',['Señales digitales con FPGA','Sistemas embebidos','VHDL · Tang Nano · Gowin · ROM','Desarrollé la mayor parte del diseño en VHDL para recorrer una ROM de muestras de audio de 8 bits. Implementé el divisor de frecuencia y el contador de direcciones en una Tang Nano.','En equipo observamos las señales de salida con un osciloscopio. No conseguimos reproducir la canción. La demo simula las ocho salidas con 256 muestras del código y compara los recursos de dos versiones.'],'Ajusta el divisor de reloj y examina los ocho bits de salida en un osciloscopio virtual.','M5 5h14v14H5zM8 2v3m4-3v3m4-3v3M8 19v3m4-3v3m4-3v3M2 8h3m-3 4h3m-3 4h3M19 8h3m-3 4h3m-3 4h3M7 14h3v-4h4v4h3')
 function projectSlug(x){
  return labPages[x[0]]||({'Usuarios y notificaciones':'usuarios',TrackPet:'trackpet'})[x[0]]
@@ -77,7 +77,7 @@ for(const label of ['Todos',...new Set(data.map(x=>x[1]))]){
  }
 }
 el('filters').firstChild.click()
-let grid,path,show=true
+let grid,path
 function generate(){
  grid=Array.from({length:15},()=>Array(15).fill(1));path=new Set()
  function visit(x,y,trace){
@@ -87,23 +87,8 @@ function generate(){
  while(dirs.length){const [a,b]=dirs.splice(Math.floor(Math.random()*dirs.length),1)[0],X=x+a*2,Y=y+b*2
  if(grid[Y]?.[X]===1){grid[y+b][x+a]=0;visit(X,Y,trace.concat((y+b)*15+x+a))}}
  }
- visit(1,1,[]);grid[1][0]=0;draw()
+ visit(1,1,[]);grid[1][0]=0
 }
-function draw(){
- let s='<defs><linearGradient id="ice" x2="0.8" y2="1"><stop stop-color="#e5caff"/><stop offset="1" stop-color="#914ce5"/></linearGradient></defs><path d="M0 -141 285 8v19L0 177-285 27V8Z" fill="#261440" stroke="#b470ff" stroke-width="1.4"/>'
- function tile(x,y,h,top,left,right){
- const u=(x-y)*19,v=(x+y-14)*10+8
- s+='<g transform="translate('+u+' '+v+')" stroke=" #2c1048" stroke-width="0.8" stroke-linejoin="round"><path fill="'+left+'" d="M-19 0v'+h+'l19 10v-'+h+'Z"/><path fill="'+right+'" d="M19 0v'+h+'l-19 10v-'+h+'Z"/><path fill="'+top+'" d="M0 -10L19 0 0 10 -19 0Z" transform="translate(0 0)"/></g>'
- }
- for(let y=0;y<15;y++)for(let x=0;x<15;x++){
- let wall=grid[y][x],active=show&&path.has(y*15+x)||x===7&&y===7||x===0&&y===1
- s+='<g transform="translate(0 '+(wall?-23:0)+')">'
- tile(x,y,wall?37:14,active?'#ffaffc':wall?'url(#ice)':'#170d25',wall?'#6d36b0':'#381658',wall?'#43206c':'#210e37')
- s+='</g>'}
- el('maze').setAttribute('aria-label','Laberinto isométrico con ruta '+(show?'visible':'oculta')+' hasta el centro')
- el('maze').innerHTML=s+'<g stroke="#ffbafa" fill="#ff86f7"><path d="M0 8v-39" stroke-width="2"/><circle cy="-31" r="13" opacity=".2"/><circle cy="-31" r="6" stroke="#e8fffb" stroke-width="2"/></g>'
-}
-el('next').onclick=generate;el('route').onclick=()=>{show=!show;el('route').textContent=show?'Ocultar ruta':'Mostrar ruta';el('route').setAttribute('aria-pressed',show);draw()};generate()
 
 const modal=el('demo')
 let selected=0
@@ -178,6 +163,7 @@ function start(){
   el('pad').append(order);drawCart()
  }
  if(selected===2){
+  generate()
   hint('Lleva el punto rosa hasta el centro con los botones o las flechas del teclado.')
   let x=0,y=1,n=0,help=false
   function map(){

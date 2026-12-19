@@ -249,7 +249,7 @@ const cases={
   challenge:'¿Cómo saber si una orden enviada desde el teléfono llegó a la excavadora?',
   role:'Integré el panel web, la API y el ESP8266. Separé el envío de cada orden de la confirmación de la placa para poder rastrear los fallos de conexión.',
   tech:'El mando Android y el panel comparten 13 comandos. El mando admite palancas, gestos, inclinación y voz con Java, CameraX y MediaPipe. FastAPI transmite las órdenes por WebSocket y registra el historial en MySQL para repetir secuencias.',
-  evidence:'Probé 63 casos locales de la API, los servicios y la comunicación, además de siete pruebas del mando. La demo mueve un modelo 3D sin conectarse al vehículo.',
+  evidence:'Probé 63 casos locales de la API, los servicios y la comunicación, además de siete pruebas del mando. La secuencia guardada en MySQL tiene ocho movimientos. La demo del Lab mueve un modelo 3D sin conectarse al vehículo.',
   steps:[['Mando','Web o Android'],['FastAPI','Procesa la orden'],['ESP8266','WebSocket'],['Vehículo','Acción física']],
   caption:'El modelo en 3D coordina el brazo, el antebrazo y el cucharón.',
   art:'Excavadora sobre orugas en un paisaje al atardecer.',
@@ -296,7 +296,7 @@ const cases={
   challenge:'¿Cómo detectar cambios en las condiciones de un terrario y revisar después lo que ocurrió?',
   role:'Programé el STM32 para medir temperatura, humedad, luz y distancia, además de detectar movimiento. Integré la lectura de datos con la interfaz de escritorio.',
   tech:'El microcontrolador transmite las lecturas por UART a 115200 baudios. PyQt5 actualiza las gráficas, comprueba los límites configurados y exporta el historial a CSV.',
-  evidence:'La demo simula cuatro sensores. Puedes bajar el límite de temperatura para ver cuándo se activa una alerta.',
+  evidence:'La interfaz de escritorio muestra cuatro gráficas. En el Lab las lecturas son simuladas. Puedes bajar el límite de temperatura para ver cuándo se activa una alerta.',
   steps:[['Sensores','Variables del entorno'],['STM32','Adquisición de datos'],['UART','115200 baudios'],['PyQt5','Gráficas y alertas']],
   caption:'Evolución simulada de temperatura y humedad.',
   art:'Terrario con vegetación, iluminación y panel de monitoreo.'
@@ -387,7 +387,67 @@ const cases={
 }
 const sheet=el('caseStudy')
 const visual=el('caseVisual')
-const tabs=[...sheet.querySelectorAll('[data-slide]')]
+let tabs=[], slides=[]
+// Additional material is loaded only when the corresponding case is opened.
+const records={
+ excavadora:[
+  {title:'Prototipo',src:'evidencias/excavadora-970.webp',alt:'Excavadora naranja 970 sobre orugas, con el brazo extendido y el cucharón levantado.',caption:'Foto de la excavadora física que usé como referencia para el modelo 3D del Lab.'},
+  {title:'MySQL',src:'evidencias/secuencia-mysql.png',alt:'MySQL Workbench muestra ocho movimientos de la demo, con orden, duración y pausa.',caption:'Captura de MySQL Workbench. El procedimiento devuelve los ocho movimientos de la secuencia, con sus tiempos y pausas.'}
+ ],
+ isp:[{
+  title:'Cálculo',heading:'Plan de direccionamiento IPv4',
+  rows:[['Bloque /14','262,144'],['Red y difusión','−2'],['Infraestructura','−100'],['Hogares previstos','−235,000'],['Direcciones libres','27,042']],
+  caption:'Cálculo de la práctica de direccionamiento. La capacidad máxima es de 262,042 hogares con una IPv4 por hogar.'
+ }],
+ escalamiento:[{
+  title:'Pruebas',heading:'Respuestas HTTP en local',
+  headers:['Ruta','Nodo 1','Nodo 2','Nodo 3'],
+  rows:[['/','200','200','200'],['/health','200','200','200'],['/otra','404','404','404']],
+  caption:'Las nueve respuestas coincidieron con lo esperado. La ruta /otra no existe y debe devolver 404. La prueba comprueba el servicio en local, sin medir el rendimiento de AWS.'
+ }],
+ subredes:[{
+  title:'Cálculo',heading:'Distribución de una red /24',
+  headers:['Hosts','Prefijo','Direcciones'],
+  rows:[['100','/25','128'],['55','/26','64'],['24','/27','32'],['Reserva','/27','32']],
+  caption:'Ejemplo de la demo. Las tres subredes ocupan 224 direcciones y queda un bloque /27 libre.'
+ }]
+}
+function setGallery(item){
+ const extra=records[active]||[]
+ const bar=el('caseSlides')
+ slides=[...extra,
+  {title:extra.length?'Vista':'Vista previa', mode:'preview',caption:item.caption},
+  {title:'Arquitectura',mode:'diagram',caption:item.steps.map(s=>s[0]).join(' → ')},
+  {title:extra.length?'Arte':'Ilustración',mode:'art',caption:item.art}
+ ]
+ tabs=slides.map(({title},i)=>{
+  const tab=document.createElement('button')
+  tab.type='button'
+  tab.textContent=title
+  tab.onclick=()=>slideTo(i)
+  return tab
+ })
+ bar.classList.toggle('hasMedia',Boolean(extra.length))
+ bar.replaceChildren(...tabs)
+}
+function resultTable(record){
+ const table=document.createElement('table')
+ table.className='results'
+ table.createCaption().textContent=record.heading
+ function row(section,values,head=false){
+  const tr=section.insertRow()
+  values.forEach((value,i)=>{
+   const cell=document.createElement(head||!i?'th':'td')
+   if(head||!i)cell.scope=head?'col':'row'
+   cell.textContent=value
+   tr.append(cell)
+  })
+ }
+ if(record.headers)row(table.createTHead(),record.headers,true)
+ const body=table.createTBody()
+ record.rows.forEach(values=>row(body,values))
+ return table
+}
 const glyphs=[
  'M3 4h18v12H3zM8 20h8M12 16v4',
  'M5 5h14v14H5zM9 9h6v6H9zM9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3',
@@ -415,16 +475,29 @@ function slideTo(value){
  slide=(value+tabs.length)%tabs.length
  const item=cases[active]
  tabs.forEach((button,j)=>button.setAttribute('aria-pressed',String(j===slide)))
- const label=[item.caption,item.steps.map(s=>s[0]).join(' → '),item.art][slide]
+ const record=slides[slide],label=record.caption
  el('caseCaption').textContent=label
  el('caseIndex').textContent=(slide+1)+' / '+tabs.length
  visual.replaceChildren()
- if(slide===1){visual.innerHTML=diagram(item.steps);return}
+ const full=el('caseFull')
+ full.hidden=!record.src
+ full.removeAttribute('href')
+ if(record.src){
+  const image=new Image()
+  image.alt=record.alt
+  image.className='evidenceImg'+(record.title==='Prototipo'?' physical':'')
+  image.src=record.src
+  full.href=record.src
+  visual.append(image)
+  return
+ }
+ if(record.rows){visual.append(resultTable(record));return}
+ if(record.mode==='diagram'){visual.innerHTML=diagram(item.steps);return}
  const canvas=document.createElement('canvas')
  canvas.setAttribute('role','img')
  canvas.setAttribute('aria-label',label)
  visual.append(canvas)
- if(slide===0){
+ if(record.mode==='preview'){
   canvas.width=1080;canvas.height=660
   if(window.drawProjectFrame)window.drawProjectFrame(canvas,active)
   else {
@@ -441,6 +514,7 @@ function display(slug){
  if(!item||index===undefined)return
  const [name,category,stack]=data[index]
  active=slug
+ setGallery(item)
  el('caseTitle').textContent=name
  el('caseCategory').textContent=category
  el('caseChallenge').textContent=item.challenge
@@ -515,7 +589,7 @@ sheet.addEventListener('click',e=>{
  const box=sheet.getBoundingClientRect()
  if(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom)dismiss()
 })
-tabs.forEach((b,i)=>b.onclick=()=>slideTo(i))
+
 el('casePrev').onclick=()=>slideTo(slide-1)
 el('caseNext').onclick=()=>slideTo(slide+1)
 el('caseLocal').onclick=()=>openDemo(bySlug.get(active))
