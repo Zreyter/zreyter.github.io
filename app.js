@@ -54,12 +54,15 @@ addProject('subredes',['Subredes con VLSM','Redes','IPv4 · CIDR · VLSM','Plani
 addProject('cine',['API de cines','Web','C# · ASP.NET Web API · MySQL · AWS','En equipo desarrollamos una API REST para registrar y consultar sucursales de cine. Una vista ordena los resultados y un procedimiento almacenado detecta duplicados por nombre o URL.','La demo reproduce las operaciones GET y POST con datos ficticios y muestra los códigos que devuelve el procedimiento.'],'Registra sucursales y comprueba cómo se detectan datos duplicados.','M3 4h18v16H3zM3 9h18M7 4l3 5m3-5 3 5M10 12v5l5-2.5z')
 addProject('isp',['Infraestructura ISP','Redes','Cisco Packet Tracer · IPv4 · DHCP · DNS','Planifiqué el direccionamiento de un proveedor de internet para 235,000 hogares. Con una IP por hogar y 100 reservadas para infraestructura, el bloque /14 deja 27,042 direcciones útiles libres.','La demo usa direcciones privadas. Cambia la demanda y comprueba cómo afectan las fallas de DHCP, DNS y del servidor web a cuatro hogares de ejemplo.'],'Calcula la capacidad de un proveedor y prueba el acceso de sus clientes.','M12 3v18M8 21h8M8 7a6 6 0 0 0 0 8M16 7a6 6 0 0 1 0 8M5 4a10 10 0 0 0 0 14M19 4a10 10 0 0 1 0 14M11 11h2')
 addProject('fpga',['Señales digitales con FPGA','Sistemas embebidos','VHDL · Tang Nano · Gowin · ROM','Desarrollé la mayor parte del diseño en VHDL para recorrer una ROM de muestras de audio de 8 bits. Implementé el divisor de frecuencia y el contador de direcciones en una Tang Nano.','En equipo observamos las señales de salida con un osciloscopio. No conseguimos reproducir la canción. La demo simula las ocho salidas con 256 muestras del código y compara los recursos de dos versiones.'],'Ajusta el divisor de reloj y examina los ocho bits de salida en un osciloscopio virtual.','M5 5h14v14H5zM8 2v3m4-3v3m4-3v3M8 19v3m4-3v3m4-3v3M2 8h3m-3 4h3m-3 4h3M19 8h3m-3 4h3m-3 4h3M7 14h3v-4h4v4h3')
+function projectSlug(x){
+ return labPages[x[0]]||({'Usuarios y notificaciones':'usuarios',TrackPet:'trackpet'})[x[0]]
+}
 function card(x){
  const page=labPages[x[0]]
  const action=page ? '<a href="https://lab.zreyter.com/'+page+'"' : '<button data-demo="'+data.indexOf(x)+'"'
  const end=page ? '</a>' : '</button>'
  const i=data.indexOf(x)
- return '<article><details><summary><span class="num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+icons[i]+'"/></svg>'+x[1]+'</span><span class="name">'+x[0]+'</span><span class="desc">'+descriptions[i]+'</span><span class="tools">'+x[2].split(' · ').map(t=>'<i>'+t+'</i>').join('')+'</span></summary><div class="detail"><p>'+x[3]+'</p><p>'+x[4]+'</p></div></details>'+action+' class="demoBtn" aria-label="Probar demo de '+x[0]+'"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1L15 8 3 15Z"/></svg>Probar demo'+end+'</article>'
+ return '<article><a class="caseOpen" aria-haspopup="dialog" href="#proyecto/'+projectSlug(x)+'"><span class="num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+icons[i]+'"/></svg>'+x[1]+'</span><span class="name">'+x[0]+'</span><span class="desc">'+descriptions[i]+'</span><span class="tools">'+x[2].split(' · ').map(t=>'<i>'+t+'</i>').join('')+'</span></a>'+action+' class="demoBtn" aria-label="Probar demo de '+x[0]+'"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1L15 8 3 15Z"/></svg>Probar demo'+end+'</article>'
 }
 for(const label of ['Todos',...new Set(data.map(x=>x[1]))]){
  const b=document.createElement('button')
@@ -107,10 +110,13 @@ let selected=0
 el('work').addEventListener('click',e=>{
  const button=e.target.closest('[data-demo]')
  if(!button)return
- selected=Number(button.dataset.demo)
+ openDemo(Number(button.dataset.demo))
+})
+function openDemo(index){
+ selected=index
  start()
  modal.showModal()
-})
+}
 el('close').onclick=()=>modal.close()
 el('reset').onclick=()=>{start();el('reset').focus()}
 modal.addEventListener('click',e=>{

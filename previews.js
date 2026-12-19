@@ -716,6 +716,13 @@ function setVisible(node,on){
   visible.add(card);card.last=0;resize(card)
  }else visible.delete(card)
 }
+// A still frame for the project sheet, even when animations are paused.
+window.drawProjectFrame=(canvas,slug)=>{
+ const ctx=canvas.getContext('2d')
+ if(!ctx||!scenes[slug])return
+ paint({canvas,ctx,w:canvas.width,h:canvas.height,time:1.45,look:0,draw:scenes[slug],ready:true})
+}
+if(!('IntersectionObserver' in window)||!('ResizeObserver' in window))return
 const viewport=new IntersectionObserver(entries=>{
  for(const entry of entries)setVisible(entry.target,entry.isIntersecting)
  if(visible.size)queue()
@@ -759,7 +766,6 @@ function mount(){
   viewport.observe(node);sizes.observe(node)
  }
 }
-if(!('IntersectionObserver' in window)||!('ResizeObserver' in window))return
 mount()
 if(!cards.size)return
 for(const b of buttons)b.addEventListener('click',()=>{
@@ -769,8 +775,8 @@ for(const b of buttons)b.addEventListener('click',()=>{
 })
 updateButtons()
 // The portfolio inserts thumbnails in the filter's bubbling click handler.
-document.getElementById('filters').addEventListener('click',mount)
-new MutationObserver(restart).observe(document.getElementById('demo'),{attributes:true,attributeFilter:['open']})
+document.getElementById('filters')?.addEventListener('click',mount)
+for(const dialog of document.querySelectorAll('dialog'))new MutationObserver(restart).observe(dialog,{attributes:true,attributeFilter:['open']})
 document.addEventListener('visibilitychange',restart)
 window.addEventListener('pageshow',restart)
 preference.addEventListener('change',e=>{
