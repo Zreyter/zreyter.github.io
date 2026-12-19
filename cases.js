@@ -464,11 +464,16 @@ function display(slug){
  else live.removeAttribute('href')
  window.updateThemeLinks()
  slideTo(0)
- if(!sheet.open)sheet.showModal()
+ if(!sheet.open){
+  sheet.showModal()
+  document.querySelector('header').classList.remove('away')
+ }
  el('caseBody').scrollTop=0
  el('caseClose').focus({preventScroll:true})
 }
 function route(){
+ // An incoming Lab link must not place a native dialog above the intro.
+ if(el('introQ'))return
  const slug=location.hash.slice('#proyecto/'.length)
  if(location.hash.startsWith('#proyecto/')&&bySlug.has(slug)){
   if(!sheet.open||active!==slug){
@@ -544,6 +549,14 @@ filters.addEventListener('click',e=>{
  const option=e.target.closest('button')
  if(option)history.replaceState({...history.state,filter:option.textContent},'')
 })
+if(el('introQ')){
+ const ready=new MutationObserver(()=>{
+  if(el('introQ'))return
+  ready.disconnect()
+  route()
+ })
+ ready.observe(document.body,{childList:true})
+}
 window.addEventListener('hashchange',route)
 window.addEventListener('popstate',route)
 window.addEventListener('pageshow',route)

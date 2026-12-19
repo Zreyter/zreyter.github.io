@@ -641,7 +641,7 @@ fig.onpointerleave=()=>fig.style.removeProperty('--tilt')
   pending=false
   const y=Math.max(0,window.scrollY)
   const open=menu.getAttribute('aria-expanded')==='true'
-  if(y<105||open||y<last-6||header.querySelector(':focus-visible')){
+  if(y<105||open||document.getElementById('caseStudy')?.open||y<last-6||header.querySelector(':focus-visible')){
    header.classList.remove('away')
    last=y
   }else if(y>last+14){
@@ -679,4 +679,4 @@ fig.onpointerleave=()=>fig.style.removeProperty('--tilt')
   setTimeout(()=>item.classList.remove('lit'),1250)
  })
 })()
-</script><script defer src="previews.js?v=2"></script><script defer src="cases.js?v=1"></script><script defer src="bridge.js?v=1"></script></body></html>
+</script><script defer src="previews.js?v=2"></script><script defer src="cases.js?v=2"></script><script defer src="bridge.js?v=1"></script></body></html>
