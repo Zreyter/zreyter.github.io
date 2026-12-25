@@ -90,11 +90,10 @@
 #featured .feature small{font-size:.75rem}
 #featured .feature:first-child .art:after{display:none}
 #featured .feature:first-child .art{padding:0;min-height:0}
-.fieldPhoto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%}
+@media(min-width:821px){#featured .feature:first-child .art{min-height:260px}}
 .feature:first-child p{max-width:54ch}
 .feature .featureLinks a{min-height:44px}
 #caseVisual .evidenceImg{position:absolute;width:100%;height:100%;object-fit:contain;pointer-events:none}
-#caseVisual .evidenceImg.physical{object-fit:cover;object-position:50% 42%}
 #caseFull:not([hidden]){display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px;color:var(--mint);font-weight:600;font-size:.9rem}
 .caseNote{font-size:.9rem}
 .caseNote:has(+ #caseFull:not([hidden])){margin-bottom:0}

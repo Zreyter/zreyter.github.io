@@ -391,8 +391,7 @@ let tabs=[], slides=[]
 // Additional material is loaded only when the corresponding case is opened.
 const records={
  excavadora:[
-  {title:'Prototipo',src:'evidencias/excavadora-970.webp',alt:'Excavadora naranja 970 sobre orugas, con el brazo extendido y el cucharón levantado.',caption:'Foto de la excavadora física que usé como referencia para el modelo 3D del Lab.'},
-  {title:'MySQL',src:'evidencias/secuencia-mysql.png',alt:'MySQL Workbench muestra ocho movimientos de la demo, con orden, duración y pausa.',caption:'Captura de MySQL Workbench. El procedimiento devuelve los ocho movimientos de la secuencia, con sus tiempos y pausas.'}
+  {title:'MySQL',src:'evidencias/secuencia-mysql.webp',original:'evidencias/secuencia-mysql.png',alt:'MySQL Workbench muestra ocho movimientos de la demo, con orden, duración y pausa.',caption:'Captura de MySQL Workbench. El procedimiento devuelve los ocho movimientos de la secuencia, con sus tiempos y pausas.'}
  ],
  isp:[{
   title:'Cálculo',heading:'Plan de direccionamiento IPv4',
@@ -415,8 +414,8 @@ const records={
 function setGallery(item){
  const extra=records[active]||[]
  const bar=el('caseSlides')
- slides=[...extra,
-  {title:extra.length?'Vista':'Vista previa', mode:'preview',caption:item.caption},
+ const preview={title:extra.length?'Vista':'Vista previa', mode:'preview',caption:item.caption}
+ slides=[...(active==='excavadora'?[preview,...extra]:[...extra,preview]),
   {title:'Arquitectura',mode:'diagram',caption:item.steps.map(s=>s[0]).join(' → ')},
   {title:extra.length?'Arte':'Ilustración',mode:'art',caption:item.art}
  ]
@@ -485,9 +484,10 @@ function slideTo(value){
  if(record.src){
   const image=new Image()
   image.alt=record.alt
-  image.className='evidenceImg'+(record.title==='Prototipo'?' physical':'')
+  image.className='evidenceImg'
+  image.decoding='async'
   image.src=record.src
-  full.href=record.src
+  full.href=record.original||record.src
   visual.append(image)
   return
  }
