@@ -7,6 +7,8 @@
  function refresh(){
   pending=false
   const y=Math.max(0,window.scrollY)
+  const maxY=Math.max(1,document.documentElement.scrollHeight-innerHeight)
+  document.getElementById('progress').style.transform='scaleX('+Math.min(1,y/maxY)+')'
   const open=menu.getAttribute('aria-expanded')==='true'
   if(y<105||open||document.getElementById('caseStudy')?.open||y<last-6||header.querySelector(':focus-visible')){
    header.classList.remove('away')

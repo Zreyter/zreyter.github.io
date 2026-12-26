@@ -9,16 +9,33 @@ const CleanCSS = require('clean-css')
 const read = file => fs.readFileSync(path.join(__dirname, file), 'utf8')
 const write = (file, text) => fs.writeFileSync(path.join(__dirname, '..', file), text)
 const version = text => crypto.createHash('sha256').update(text).digest('hex').slice(0, 10)
-const js = async src => (await minify(src, { ecma: 2020, format: {comments: /^!/} })).code
+const js = async (src,module=false) => (await minify(src, { module, ecma: 2020, format: {comments: /^!/} })).code
 
 async function build() {
   const styles = new CleanCSS({rebase:false, level:1}).minify(read('base.css')+'\n'+read('../portfolio.css'))
   if (styles.errors.length || styles.warnings.length) throw Error([...styles.errors,...styles.warnings].join('\n'))
+
+  fs.mkdirSync(path.join(__dirname,'../assets/cases'),{recursive:true})
+  const {cases,records}=require('../cases.js')
+  const caseVersions={}
+  for(const [slug,content] of Object.entries(cases)){
+    const json=JSON.stringify({...content,records:records[slug]||[]})
+    write('assets/cases/'+slug+'.json',json)
+    caseVersions[slug]=version(json)
+  }
+  const bundles = {}
+  for(const name of ['featured','catalog','art','detail','demos']){
+    const common = ['featured','catalog'].includes(name) ? read('../previews.js')+'\n' : ''
+    const chunk = await js(common+read(name+'.js'),true)
+    write('assets/'+name+'.min.js',chunk)
+    bundles[name]=name+'.min.js?v='+version(chunk)
+  }
   const scripts = [
     'menu.js', '../app.js', 'gallery.js', 'navigation.js', '../topology.js',
-    '../previews.js', '../cases.js', '../bridge.js'
+    'preview-controller.js', 'routes.js', '../bridge.js'
   ]
-  const code = await js('(()=>{\n'+scripts.map(read).join('\n;\n')+'\n})();')
+  const config = 'const bundles='+JSON.stringify(bundles)+',caseVersions='+JSON.stringify(caseVersions)+';\n'
+  const code = await js('(()=>{\n'+config+scripts.map(read).join('\n;\n')+'\n})();')
   const theme = await js(read('../theme.js'))
   const template = read('index.html')
     .replace('<script src="theme.js"></script>', () => '<script>'+theme+'</script>')

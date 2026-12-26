@@ -426,3 +426,9 @@ html:has(#caseStudy[open]){scrollbar-gutter:stable}
  @keyframes toPage{to{opacity:.28;transform:translateY(-5px)}}
  @keyframes fromPage{from{opacity:.12;transform:translateY(7px)}}
 }
+
+#work article[hidden]{display:none!important}
+#caseStatus{padding:clamp(48px,12vh,130px) var(--pad);text-align:center;overflow:auto}
+#caseStatus span{display:block}
+#caseRetry,#caseVisual [role=status] button{margin:12px 0 0;padding:10px 16px;background:var(--chip);color:var(--ink);border:1px solid var(--line);border-radius:12px;font:inherit;cursor:pointer}
+#caseVisual [role=status]{max-width:90%;color:#faf7ff;text-align:center}
