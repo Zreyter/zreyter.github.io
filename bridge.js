@@ -1,30 +1,31 @@
-// Keep keyboard, modified clicks, downloads and ordinary anchor links native.
+// Keep navigation native, including downloads, fragments and modified clicks.
+// Establish a connection only when someone points to a link to the other site.
 ;(()=>{
- const root=document.documentElement
- const hosts=new Set(['zreyter.com','www.zreyter.com','lab.zreyter.com','zreyter-lab.zralcachofa.chatgpt.site'])
- const reduced=matchMedia('(prefers-reduced-motion: reduce)')
- const lab=!!document.querySelector('header .brand')
- let timer=0,reset=0
- function restore(){
-  clearTimeout(timer);clearTimeout(reset)
-  timer=0
-  root.classList.remove('leaving')
+ const origins=new Set(['https://zreyter.com','https://www.zreyter.com','https://lab.zreyter.com','https://zreyter-lab.zralcachofa.chatgpt.site'])
+ if(!origins.has(location.origin))return
+ const connected=new Set()
+ function warm(event){
+  const link=event.target.closest?.('a[href^="https://"]')
+  if(!link||link.hasAttribute('download')||document.hidden||navigator.connection?.saveData)return
+  const other=link.origin
+  if(other===location.origin||!origins.has(other)||connected.has(other))return
+  connected.add(other)
+  const hint=document.createElement('link')
+  hint.rel='preconnect'
+  hint.href=other
+  document.head.append(hint)
  }
- addEventListener('pageshow',restore)
- addEventListener('pagehide',restore)
- addEventListener('keydown',e=>{if(e.key==='Escape')restore()})
- document.addEventListener('click',event=>{
-  if(event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||reduced.matches)return
-  const a=event.target.closest('a[href]')
-  if(!a||a.hasAttribute('download')||(a.target&&a.target!=='_self'))return
-  const url=new URL(a.href)
-  if(url.origin===location.origin){
-   if(!lab||url.pathname===location.pathname||!/^\/[a-z0-9-]*(\.html)?$/.test(url.pathname))return
-  }else if(url.protocol!=='https:'||!hosts.has(url.hostname))return
-  event.preventDefault()
-  if(timer)return
-  root.classList.add('leaving')
-  timer=setTimeout(()=>location.assign(url.href),125)
-  reset=setTimeout(restore,1600)
- })
+ for(const type of ['pointerover','focusin','pointerdown'])document.addEventListener(type,warm,{passive:true})
+ addEventListener('pageshow',e=>{if(e.persisted)connected.clear()})
+ // The first visit must not wait for storage. Normal browser caching still
+ // works in private contexts or on hosts without service worker support.
+ function register(){
+  try{
+   const sw=navigator.serviceWorker
+   if(!sw||sw.controller)return
+   sw.register('/sw.js',{scope:'/'}).catch(()=>{})
+  }catch{}
+ }
+ if(document.readyState==='complete')register()
+ else addEventListener('load',register,{once:true})
 })()

@@ -431,9 +431,7 @@ html:has(#caseStudy[open]){scrollbar-gutter:stable}
 
 @container(min-width:313px) and (max-width:398px){#caseSlides button{font-size:11px;padding-inline:4px}.caseSlider>button{min-width:36px;border:none}}
 @media(prefers-reduced-motion:no-preference){
- html.leaving main,html.leaving footer,html.leaving dialog[open]{animation:toPage .13s ease-in forwards}
  .page{animation:fromPage .24s ease-out}
- @keyframes toPage{to{opacity:.28;transform:translateY(-5px)}}
  @keyframes fromPage{from{opacity:.12;transform:translateY(7px)}}
 }
 

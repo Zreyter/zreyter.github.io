@@ -37,7 +37,7 @@
   el('caseLocal').hidden=!live.hidden
   if(!live.hidden)live.href='https://lab.zreyter.com/'+slug
   else live.removeAttribute('href')
-  window.updateThemeLinks()
+  window.updateThemeLinks(sheet)
   if(!sheet.open)sheet.showModal()
   document.querySelector('header').classList.remove('away')
   el('caseClose').focus({preventScroll:true})

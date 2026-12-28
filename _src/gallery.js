@@ -29,5 +29,4 @@ function enhance(){
  }
 }
 enhance()
-window.updateThemeLinks()
 })()

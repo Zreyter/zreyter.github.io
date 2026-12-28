@@ -2,51 +2,51 @@
 // The original Q54 animation and the downloadable CV are independent assets.
 const fs = require('node:fs')
 const path = require('node:path')
-const crypto = require('node:crypto')
 const { minify } = require('terser')
 const { minify: compactHTML } = require('html-minifier-terser')
 const CleanCSS = require('clean-css')
 const read = file => fs.readFileSync(path.join(__dirname, file), 'utf8')
 const write = (file, text) => fs.writeFileSync(path.join(__dirname, '..', file), text)
-const version = text => crypto.createHash('sha256').update(text).digest('hex').slice(0, 10)
 const js = async (src,module=false) => (await minify(src, { module, ecma: 2020, format: {comments: /^!/} })).code
 
 async function build() {
-  const styles = new CleanCSS({rebase:false, level:1}).minify(read('base.css')+'\n'+read('../portfolio.css'))
+  const cache=require('./cache-build.cjs')(path.join(__dirname,'..'),'portfolio')
+  const styles = new CleanCSS({rebase:false, level:1}).minify(cache.insideAssets(read('base.css')+'\n'+read('../portfolio.css')))
   if (styles.errors.length || styles.warnings.length) throw Error([...styles.errors,...styles.warnings].join('\n'))
 
   fs.mkdirSync(path.join(__dirname,'../assets/cases'),{recursive:true})
   const {cases,records}=require('../cases.js')
   const caseVersions={}
   for(const [slug,content] of Object.entries(cases)){
-    const json=JSON.stringify({...content,records:records[slug]||[]})
+    const json=cache.media(JSON.stringify({...content,records:records[slug]||[]}))
     write('assets/cases/'+slug+'.json',json)
-    caseVersions[slug]=version(json)
+    caseVersions[slug]=cache.version('assets/cases/'+slug+'.json')
   }
   const bundles = {}
   for(const name of ['featured','catalog','art','detail','demos']){
     const common = ['featured','catalog'].includes(name) ? read('../previews.js')+'\n' : ''
     const chunk = await js(common+read(name+'.js'),true)
     write('assets/'+name+'.min.js',chunk)
-    bundles[name]=name+'.min.js?v='+version(chunk)
+    bundles[name]=cache.asset('assets/'+name+'.min.js').slice('assets/'.length)
   }
   const scripts = [
     'menu.js', '../app.js', 'gallery.js', 'navigation.js', 'preview-controller.js',
     '../topology.js', 'routes.js', '../bridge.js'
   ]
   const config = 'const bundles='+JSON.stringify(bundles)+',caseVersions='+JSON.stringify(caseVersions)+';\n'
-  const code = await js('(()=>{\n'+config+scripts.map(read).join('\n;\n')+'\n})();')
+  const code = await js('(()=>{\n'+config+cache.media(scripts.map(read).join('\n;\n'))+'\n})();')
   const theme = await js(read('../theme.js'))
-  const template = read('index.html')
+  write('assets/portfolio.min.css', styles.styles)
+  write('assets/portfolio.min.js',code)
+  const template = cache.media(read('index.html'))
     .replace('<script src="theme.js"></script>', () => '<script>'+theme+'</script>')
-    .replace('portfolio.min.css','portfolio.min.css?v='+version(styles.styles))
-    .replace('portfolio.min.js','portfolio.min.js?v='+version(code))
+    .replace('assets/portfolio.min.css',cache.asset('assets/portfolio.min.css'))
+    .replace('assets/portfolio.min.js',cache.asset('assets/portfolio.min.js'))
   const html = await compactHTML(template, {
     collapseWhitespace:true, conservativeCollapse:true, removeComments:true,
     keepClosingSlash:true, caseSensitive:true
   })
-  write('assets/portfolio.min.css', styles.styles)
-  write('assets/portfolio.min.js',code)
+  await cache.worker(js)
   write('index.html',html.trim()+'\n')
 }
 build().catch(e=>{console.error(e);process.exitCode=1})

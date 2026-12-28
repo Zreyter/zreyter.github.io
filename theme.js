@@ -14,13 +14,18 @@
    return localStorage.getItem(key)
   }catch{return null}
  }
- function updateLinks(){
-  for(const a of document.querySelectorAll('a[href]')){
+ function updateLinks(scope=document){
+  // Read the cookie at most once per refresh, even with all cards visible.
+  let synced=false
+  if(shared)try{
+   synced=document.cookie.split('; ').includes(key+'='+root.dataset.theme)
+  }catch{}
+  for(const a of scope.querySelectorAll('a[href^="https://"]')){
+   if(a.origin===location.origin||!['zreyter.com','lab.zreyter.com','zreyter-lab.zralcachofa.chatgpt.site'].includes(a.hostname))continue
    const url=new URL(a.href)
-   if(url.origin===location.origin||!['zreyter.com','lab.zreyter.com','zreyter-lab.zralcachofa.chatgpt.site'].includes(url.hostname))continue
-   if(shared&&url.hostname.endsWith('zreyter.com')&&saved()===root.dataset.theme&&document.cookie.includes(key+'='))url.searchParams.delete('theme')
+   if(synced&&url.hostname.endsWith('zreyter.com'))url.searchParams.delete('theme')
    else url.searchParams.set('theme',root.dataset.theme)
-   a.href=url.href
+   if(url.href!==a.href)a.href=url.href
   }
  }
  function apply(theme,persist){
@@ -36,7 +41,7 @@
    button.title=light?'Activar modo oscuro':'Activar modo claro'
    button.setAttribute('aria-label',button.title)
   }
-  updateLinks()
+  if(document.body)updateLinks()
  }
  const previous=saved()
  const initial=valid(requested)?requested:valid(previous)?previous:matchMedia('(prefers-color-scheme:light)').matches?'light':'dark'
