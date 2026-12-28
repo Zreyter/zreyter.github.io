@@ -1,10 +1,15 @@
 const el=id=>document.getElementById(id)
 const sheet=el('caseStudy'),modal=el('demo'),visual=el('caseVisual')
 let tabs=[],slides=[],active=null,current=null,pictures,slide=0,startPoint
+function clearVisual(){
+ const canvas=visual.querySelector('canvas')
+ if(canvas)canvas.width=canvas.height=0
+ visual.replaceChildren()
+}
 export function clear(){
  active=null
  startPoint=null
- visual.replaceChildren()
+ clearVisual()
 }
 export {display}
 function setGallery(item,extra){
@@ -18,7 +23,7 @@ function setGallery(item,extra){
   const tab=document.createElement('button')
   tab.type='button'
   tab.textContent=title
-  tab.onclick=()=>slideTo(i)
+  tab.onclick=()=>{if(i!==slide)slideTo(i)}
   return tab
  })
  bar.classList.toggle('hasMedia',Boolean(extra.length))
@@ -69,7 +74,7 @@ function slideTo(value){
  const record=slides[slide],label=record.caption
  el('caseCaption').textContent=label
  el('caseIndex').textContent=(slide+1)+' / '+tabs.length
- visual.replaceChildren()
+ clearVisual()
  const full=el('caseFull')
  full.hidden=!record.src
  full.removeAttribute('href')

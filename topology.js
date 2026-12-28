@@ -76,12 +76,12 @@
   return null
  }
  let paused = media.matches || Boolean(navigator.connection?.saveData)
- let visible = true
+ let visible = !('IntersectionObserver' in window)
  function syncMotion() {
   motion.title = paused ? 'Animar paquetes' : 'Pausar paquetes'
   motion.setAttribute('aria-label',motion.title)
   motion.classList.toggle('paused',paused)
-  if (paused || !visible || document.hidden || motion.disabled) svg.pauseAnimations?.()
+  if (paused || !visible || activity.covered || activity.scrolling || motion.disabled) svg.pauseAnimations?.()
   else svg.unpauseAnimations?.()
  }
  function render() {
@@ -125,8 +125,8 @@
   render()
  })
  motion.addEventListener('click',()=>{paused = !paused; syncMotion()})
- media.addEventListener('change',event=>{paused=event.matches;syncMotion()})
- document.addEventListener('visibilitychange',syncMotion)
+ media.addEventListener('change',event=>{paused=event.matches||!!navigator.connection?.saveData;syncMotion()})
+ activity.watch(syncMotion)
  if ('IntersectionObserver' in window) new IntersectionObserver(([entry])=>{
   visible = entry.isIntersecting
   syncMotion()

@@ -31,8 +31,8 @@ async function build() {
     bundles[name]=name+'.min.js?v='+version(chunk)
   }
   const scripts = [
-    'menu.js', '../app.js', 'gallery.js', 'navigation.js', '../topology.js',
-    'preview-controller.js', 'routes.js', '../bridge.js'
+    'menu.js', '../app.js', 'gallery.js', 'navigation.js', 'preview-controller.js',
+    '../topology.js', 'routes.js', '../bridge.js'
   ]
   const config = 'const bundles='+JSON.stringify(bundles)+',caseVersions='+JSON.stringify(caseVersions)+';\n'
   const code = await js('(()=>{\n'+config+scripts.map(read).join('\n;\n')+'\n})();')
