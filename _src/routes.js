@@ -4,7 +4,7 @@
  let active,trigger,detail,selected
  function request(slug){
   if(!requests.has(slug)){
-   const url=new URL('cases/'+slug+'.json?v='+caseVersions[slug],assetRoot)
+   const url=new URL('cases/'+slug+caseSuffix+'.json?v='+caseVersions[slug],assetRoot)
    const item=fetch(url).then(response=>{
     if(!response.ok)throw Error('HTTP '+response.status)
     return response.json()
@@ -15,6 +15,8 @@
  }
  async function display(slug){
   const ticket=active={slug}
+  const alternate=sheet.querySelector('[data-language]')
+  alternate.href=alternate.dataset.language=otherRoot+slug+'/'
   const i=projectsBySlug.get(slug)
   const [name,category,stack]=data[i]
   // Direct links can download the selected case during the intro.
@@ -35,7 +37,7 @@
   const live=el('caseLab')
   live.hidden=!labPages[name]
   el('caseLocal').hidden=!live.hidden
-  if(!live.hidden)live.href='https://lab.zreyter.com/'+slug
+  if(!live.hidden)live.href=labRoot+slug
   else live.removeAttribute('href')
   window.updateThemeLinks(sheet)
   if(!sheet.open)sheet.showModal()
@@ -54,7 +56,8 @@
   detail.display(slug,result[1],stack,pictures)
  }
  function route(){
-  const slug=location.hash.startsWith('#proyecto/')&&location.hash.slice(10)
+  const slug=location.pathname.startsWith(caseRoot)?location.pathname.slice(caseRoot.length).split('/')[0]:
+   location.hash.startsWith('#proyecto/')&&location.hash.slice(10)
   if(projectsBySlug.has(slug)){
    if(active?.slug!==slug){
     if(active)trigger=null
@@ -72,17 +75,17 @@
  function dismiss(){
   if(history.state?.inPortfolio)history.back()
   else{
-   history.replaceState({filter:history.state?.filter},'','#proyectos')
+   history.replaceState({filter:history.state?.filter},'',home+'#proyectos')
    route()
   }
  }
  document.addEventListener('click',e=>{
-  const link=e.target.closest('a[href^="#proyecto/"]')
+  const link=e.target.closest('a[data-slug]')
   if(!link||e.defaultPrevented||e.button!==0||e.metaKey||e.altKey||e.ctrlKey||e.shiftKey)return
-  if(!projectsBySlug.has(link.hash.slice(10)))return
+  if(!projectsBySlug.has(link.dataset.slug))return
   e.preventDefault()
   trigger=link
-  history.pushState({inPortfolio:true,filter:history.state?.filter},'',link.hash)
+  history.pushState({inPortfolio:true,filter:history.state?.filter},'',link.pathname)
   route()
  })
  el('caseClose').onclick=dismiss

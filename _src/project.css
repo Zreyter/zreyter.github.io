@@ -1,0 +1,52 @@
+#caseStudy .langSwap{margin-left:auto}
+#caseStudy .caseTop>div{min-width:0}
+#caseStudy .caseText p{font-size:1rem}
+body.study main{max-width:1120px;width:92%;margin:clamp(26px,4vw,62px) auto}
+body.study .trail{display:flex;gap:10px;color:var(--muted);align-items:center;font-size:.96rem;margin-bottom:18px}
+body.study .trail a{color:var(--mint);font-weight:600}
+body.study .trail a:hover{text-decoration:underline}
+body.study #caseStudy{max-width:100%;width:100%;max-height:none;border-radius:22px;background:var(--panel);overflow:visible}
+body.study #caseTitle{letter-spacing:-.04em;font-size:clamp(1.85rem,4vw,3rem)}
+body.study .caseTop{padding-block:24px}
+body.study #caseBody{overflow:visible;align-items:start}
+body.study .caseGallery{top:112px}
+body.study .caseBar{border-radius:0 0 22px 22px}
+body.study .caseText h3{font-size:1.08rem;margin:22px 0 6px}
+body.study .caseText #caseChallenge{margin-top:8px}
+body.study .caseNote,body.study #caseStack i{font-size:.875rem}
+body.study .caseText p{line-height:1.68}
+body.study .caseBar .cta{font-size:1rem}
+body.study #caseVisual ol{display:grid;grid-template-columns:repeat(2,1fr);padding:12px;gap:12px;list-style:none;width:100%;color:#fff}
+body.study #caseVisual li{padding:8px;background:#1e1837;border:1px solid #795ca8;border-radius:12px;display:grid;align-content:center}
+body.study #caseVisual li span{font-size:.9rem;color:#d7c1ff}
+body.study .nextCase{display:flex;align-items:center;gap:18px;justify-content:space-between;color:var(--mint);padding-top:24px;font-weight:600}
+body.study .nextCase a{max-width:64%;text-align:right}
+body.study .nextCase a:hover{text-decoration:underline}
+body.study .nextCase span{font-weight:400;color:var(--muted)}
+@media(max-width:640px){
+ #caseStudy .caseTop{gap:8px}
+ #caseStudy .caseTop #caseTitle{font-size:1.32rem;overflow-wrap:anywhere}
+ #caseStudy .caseTop small{font-size:.76rem;letter-spacing:.05em}
+ body.study #caseStudy .caseTop #caseTitle{font-size:1.85rem}
+ body.study .caseTop{padding-block:18px}
+ body.study #caseStudy #caseBody{padding:16px;gap:20px}
+ body.study .caseText h3{margin-top:16px}
+ body.study #caseVisual ol{gap:6px;margin:0}
+ body.study #caseVisual li{font-size:.87rem}
+ body.study #caseVisual li span{font-size:.8rem}
+}
+@media(max-width:400px){
+ #caseSlides.hasMedia{flex-wrap:wrap}
+ #caseSlides.hasMedia button{font-size:.82rem}
+}
+@media(min-width:1011px) and (max-width:1180px){
+ header nav #links .mobileLink[href$="#stack"]{display:none}
+}
+@media(min-width:1181px) and (max-width:1280px){
+ header nav,header nav #links{gap:17px}
+}
+@media(max-width:560px){
+ html[lang=en] #destacados .title{flex-wrap:wrap;gap:14px}
+ html[lang=en] .actions{gap:12px}
+}
+

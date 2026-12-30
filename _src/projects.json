@@ -1,0 +1,122 @@
+[
+  {
+    "slug": "excavadora",
+    "name": "Excavadora IoT",
+    "category": "IoT",
+    "stack": "ESP8266 · FastAPI · Android · MySQL",
+    "description": "Control de una excavadora con 13 comandos y confirmación de la placa por WebSocket.",
+    "lab": true
+  },
+  {
+    "slug": "papas-rex",
+    "name": "Papas Rex",
+    "category": "Web",
+    "stack": "PHP · JavaScript · MySQL",
+    "description": "Pedidos en línea con carrito y administración de ventas para un negocio de comida.",
+    "lab": true
+  },
+  {
+    "slug": "laberinto",
+    "name": "Laberinto 3D",
+    "category": "Gráficos",
+    "stack": "Three.js · WebGL · JavaScript",
+    "description": "Un escenario distinto en cada partida, con monedas y un enemigo que patrulla los pasillos.",
+    "lab": true
+  },
+  {
+    "slug": "usuarios",
+    "name": "Usuarios y notificaciones",
+    "category": "Web",
+    "stack": "C# · ASP.NET Web API · MySQL",
+    "description": "API que avisa al cliente cuando cambia la información de los usuarios.",
+    "lab": false
+  },
+  {
+    "slug": "escalamiento",
+    "name": "Escalamiento HTTP",
+    "category": "Infraestructura",
+    "stack": "AWS · EC2 · ALB · Python",
+    "description": "Un servidor frente a tres con balanceador de carga. Nueve casos verificados en local.",
+    "lab": true
+  },
+  {
+    "slug": "terrario",
+    "name": "Terrario STM32",
+    "category": "IoT",
+    "stack": "STM32 · C · PyQt5 · UART",
+    "description": "Cuatro gráficas en tiempo real, alertas de temperatura y exportación a CSV.",
+    "lab": true
+  },
+  {
+    "slug": "analizador",
+    "name": "Analizador de lenguaje",
+    "category": "Software",
+    "stack": "Python · PLY",
+    "description": "De una secuencia de símbolos a un árbol de sintaxis en Python.",
+    "lab": true
+  },
+  {
+    "slug": "persecucion",
+    "name": "Persecución 2D",
+    "category": "Gráficos",
+    "stack": "Python · Pygame · A*",
+    "description": "Enemigos que detectan al jugador y cambian de rumbo para perseguirlo.",
+    "lab": true
+  },
+  {
+    "slug": "trackpet",
+    "name": "TrackPet",
+    "category": "Investigación",
+    "stack": "ESP32 · BLE · Android · PHP",
+    "description": "Propuesta colaborativa para localizar mascotas mediante reportes de avistamientos.",
+    "lab": false
+  },
+  {
+    "slug": "snort",
+    "name": "Snort",
+    "category": "Seguridad",
+    "stack": "Snort · TCP · UDP · ICMP",
+    "description": "Identifica alertas de red con ejemplos de DNS, SSH e ICMP.",
+    "lab": true
+  },
+  {
+    "slug": "redes",
+    "name": "Red empresarial",
+    "category": "Redes",
+    "stack": "Cisco Packet Tracer · OSPF · VLAN · DHCP",
+    "description": "Conexión de tres VLAN con una sede remota mediante OSPF y una troncal 802.1Q.",
+    "lab": true
+  },
+  {
+    "slug": "subredes",
+    "name": "Subredes con VLSM",
+    "category": "Redes",
+    "stack": "IPv4 · CIDR · VLSM",
+    "description": "Distribuye una red IPv4 entre aulas, laboratorio y oficinas.",
+    "lab": true
+  },
+  {
+    "slug": "cine",
+    "name": "API de cines",
+    "category": "Web",
+    "stack": "C# · ASP.NET Web API · MySQL · AWS",
+    "description": "Registra sucursales y comprueba cómo se detectan datos duplicados.",
+    "lab": true
+  },
+  {
+    "slug": "isp",
+    "name": "Infraestructura ISP",
+    "category": "Redes",
+    "stack": "Cisco Packet Tracer · IPv4 · DHCP · DNS",
+    "description": "Direccionamiento IPv4 para 235,000 hogares con un bloque /14 y servicios DHCP, DNS y web.",
+    "lab": true
+  },
+  {
+    "slug": "fpga",
+    "name": "Señales digitales con FPGA",
+    "category": "Sistemas embebidos",
+    "stack": "VHDL · Tang Nano · Gowin · ROM",
+    "description": "Ajusta el divisor de reloj y examina los ocho bits de salida en un osciloscopio virtual.",
+    "lab": true
+  }
+]

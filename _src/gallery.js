@@ -12,7 +12,7 @@ el('featured').innerHTML=Object.entries(featuredCopy).map(([slug,description])=>
  const i=data.findIndex(item=>projectSlug(item)===slug)
  const [title,cat]=data[i]
  const cover=art(i)
- return `<div class="feature">${cover}<div><small>${cat}</small><h3>${title}</h3><p>${description}</p><div class="featureLinks"><a class="inspect" aria-haspopup="dialog" href="#proyecto/${slug}" aria-label="Ver detalles de ${title}">Ver detalles</a><a href="https://lab.zreyter.com/${slug}" aria-label="Probar demo de ${title}">Probar demo</a></div></div></div>`
+ return `<div class="feature">${cover}<div><small>${cat}</small><h3>${title}</h3><p>${description}</p><div class="featureLinks"><a class="inspect" aria-haspopup="dialog" href="${caseRoot}${slug}/" data-slug="${slug}" aria-label="Ver detalles de ${title}">Ver detalles</a><a href="${labRoot}${slug}" aria-label="Probar demo de ${title}">Probar demo</a></div></div></div>`
 }).join('')
 
 const logos={Python:"python",FastAPI:"fastapi",Android:"android",MySQL:"mysql",PHP:"php",JavaScript:"javascript",C:"c","C#":"csharp"}
@@ -23,7 +23,7 @@ function enhance(){
  summary.insertAdjacentHTML('afterbegin',art(i))
  for(const chip of summary.querySelectorAll(".tools i")){
  const icon=logos[chip.textContent];if(!icon)continue
- chip.insertAdjacentHTML('afterbegin','<svg width="14" height="14" aria-hidden="true"><use href="assets/stack.svg#'+icon+'"></use></svg>')
+ chip.insertAdjacentHTML('afterbegin','<svg width="14" height="14" aria-hidden="true"><use href="/assets/stack.svg#'+icon+'"></use></svg>')
  }
  summary.insertAdjacentHTML('beforeend','<span class="more">Ver detalles <span aria-hidden="true">↗</span></span>')
  }

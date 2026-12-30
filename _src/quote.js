@@ -47,7 +47,7 @@
    return
   }
   const label=service.selectedOptions[0].textContent
-  message.value=['Hola, Jose. Me gustaría solicitar una cotización de '+label[0].toLowerCase()+label.slice(1)+'.','',
+  message.value=['Hola, Jose. Me gustaría solicitar una cotización de '+(label.startsWith('Python')?label:label[0].toLowerCase()+label.slice(1))+'.','',
    brief.value.trim(),...(when.value.trim()?['Plazo deseado: '+when.value.trim()]:[]),
    ...(budget.value.trim()?['Presupuesto: '+budget.value.trim()]:[]),'',
    '¿Me podrías indicar el costo y el tiempo de entrega? Gracias.'].join('\n')
