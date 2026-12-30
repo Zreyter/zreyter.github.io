@@ -250,13 +250,13 @@ header.away:not(:has(:focus-visible)){transform:translateY(calc(-100% - 30px))}
 header .logo img{width:60px;height:60px}
 #links a{position:relative}
 nav a[aria-current]{color:var(--mint);background:var(--chip)}
-@media(min-width:821px){
+@media(min-width:820.01px){
  #links a[href="#stack"],#links a[href="#destacados"]{display:block}
  #links a[aria-current]{background:transparent}
  #links a[aria-current]:after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:2px;background:linear-gradient(95deg,var(--mint),var(--grad));border-radius:3px}
  nav,#links{gap:clamp(14px,1.8vw,30px)}
 }
-@media(min-width:821px) and (max-width:1040px){
+@media(min-width:820.01px) and (max-width:1040px){
  header{width:96%;padding:0 12px;gap:8px}
  nav,#links{gap:12px;font-size:13px}
  .pill{padding:8px}

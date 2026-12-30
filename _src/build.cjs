@@ -31,7 +31,7 @@ async function build() {
   }
   const scripts = [
     'menu.js', '../app.js', 'gallery.js', 'navigation.js', 'preview-controller.js',
-    '../topology.js', 'routes.js', '../bridge.js'
+    '../topology.js', 'routes.js', 'quote.js', '../bridge.js'
   ]
   const config = 'const bundles='+JSON.stringify(bundles)+',caseVersions='+JSON.stringify(caseVersions)+';\n'
   const code = await js('(()=>{\n'+config+cache.media(scripts.map(read).join('\n;\n'))+'\n})();')

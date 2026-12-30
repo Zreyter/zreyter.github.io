@@ -131,3 +131,97 @@
 @media(max-width:500px){#contacto .actions a:last-child{order:1}#copyLinkedIn{order:2}}
 @media(max-width:430px){.hero .availability{font-size:.83rem;text-wrap:balance}}
 @media(max-width:520px){.netHint{min-height:2.9em}}
+
+/* Servicios y solicitudes de cotización */
+#links a{white-space:nowrap}
+/* Keep the brand in view for clients following a direct services link. */
+html:has(#servicios:target) header.away:has(a[href="#servicios"][aria-current]){transform:none}
+@media(min-width:1040.01px) and (max-width:1180px){
+ header{width:94%;padding-inline:16px}
+ nav,#links{gap:14px}
+}
+.remote,.sample,#quoteLink{display:inline-flex;gap:9px;align-items:center}
+.remote{color:var(--muted);font-size:.94rem}
+.remote svg{color:var(--mint)}
+.services{list-style:none;margin:28px 0 0;padding:0;border-block:1px solid var(--line)}
+.services li{
+ display:grid;grid-template-columns:minmax(92px,12%) 1fr max-content max-content;
+ grid-template-areas:"art title price button" "art desc price button" "art demo price button";
+ column-gap:clamp(18px,3vw,46px);padding:24px 0 19px;align-items:center
+}
+.services li+li{border-top:1px solid var(--line)}
+.serviceArt{
+ grid-area:art;width:100%;max-width:136px;justify-self:center;color:var(--mint);
+ background:radial-gradient(ellipse closest-side,#8957f72e,transparent)
+}
+.services h3{grid-area:title;font-size:clamp(1.25rem,2vw,1.625rem);line-height:1.18;letter-spacing:-.035em;margin:0}
+.services p{grid-area:desc;margin-top:8px;color:var(--muted);line-height:1.52;max-width:61ch;text-wrap:pretty}
+.sample{grid-area:demo;justify-self:start;min-height:44px;line-height:1.4;text-wrap:balance}
+.sample,.serviceTerms button,#contacto p a,#quoteEdit{font-size:.91rem;font-weight:600;color:var(--mint)}
+.sample:before{content:"";border-block:5px solid transparent;border-left:8px solid currentColor}
+.servicePrice{grid-area:price;font-size:.9rem;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--muted);text-align:right}
+.servicePrice strong{font:700 1.5rem/1.25 'Space Grotesk',sans-serif;letter-spacing:-.04em;color:var(--ink)}
+#servicios .cta{grid-area:button;padding:10px 24px}
+:is(#servicios,#quote) .cta{font-size:.95rem;min-height:46px;justify-content:center}
+:is(#servicios,#quote) .cta:hover{background:#5421a0;color:white}
+.serviceTerms{display:flex;flex-wrap:wrap;gap:0 20px;align-items:center;justify-content:space-between;padding-top:14px}
+.serviceTerms p{font-size:.91rem;color:var(--muted);max-width:72ch;text-wrap:pretty}
+.serviceTerms button,#quoteEdit{min-height:44px;padding:0;text-align:left}
+.sample:hover,.serviceTerms button:hover,#contacto p a,#quoteEdit:hover{text-decoration:underline;text-underline-offset:4px}
+#contacto p a{font-size:inherit}
+#quote{overflow-y:auto;overscroll-behavior:contain;max-height:90vh;max-height:90dvh}
+#quote [hidden]{display:none}
+#quote .flex{gap:8px}
+#quote h2{margin:0;font-size:clamp(1.45rem,5vw,1.9rem)}
+#quoteClose{font:1.75rem/1 Arial,sans-serif;flex:none;border-radius:50%;width:44px;height:44px;margin-right:-6px}
+#quoteClose:hover,#quoteLink:hover{background:var(--chip);color:var(--mint)}
+#quote p{color:var(--muted);line-height:1.5;margin-top:10px}
+#quote label{display:block;margin-top:16px;font-size:.9375rem;font-weight:600}
+#quote label span{font-size:.875rem;font-weight:400;color:var(--muted)}
+#quote :is(textarea,input,select){
+ display:block;width:100%;min-width:0;min-height:46px;padding:10px 12px;margin-top:6px;
+ border:1px solid var(--rim);border-radius:9px;color:var(--ink);background:var(--bg);
+ font:400 1rem/1.5 Inter,Arial,sans-serif;resize:vertical
+}
+#quote select{
+ appearance:none;cursor:pointer;padding-right:34px;
+ background-image:linear-gradient(45deg,transparent 50%,var(--mint) 50%),linear-gradient(135deg,var(--mint) 50%,transparent 50%);
+ background-position:calc(100% - 19px) 50%,calc(100% - 13px) 50%;background-size:6px 6px;background-repeat:no-repeat
+}
+#quote :is(textarea,input)::placeholder{color:var(--muted);opacity:.88}
+#quote #quoteAdvice,#quote #quoteStatus{font-size:.875rem;margin-top:7px}
+#quote #quoteStatus{color:var(--mint)}
+.quoteExtras,.quoteSend{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.quoteExtras label{min-width:0}
+#quoteForm .cta,.quoteSend{width:100%;margin-top:22px}
+#quoteLink{justify-content:center;border-radius:9px;border:1px solid var(--rim);font-size:.95rem;font-weight:600;min-height:46px}
+#quoteLink b{line-height:18px;border-radius:3px;background:var(--mint);color:var(--btn);padding:0 3px}
+@media(max-width:990px){
+ .services li{grid-template-columns:96px 1fr max-content;grid-template-areas:"art title price" "art desc price" "art demo price"}
+ .servicePrice{align-self:start;text-align:right}
+ #servicios .cta{grid-area:price;align-self:center;justify-self:end;margin-top:36px}
+ .services p{max-width:unset}
+}
+@media(max-width:740px){
+ .services{margin-top:18px}
+ .services li{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"title art" "price art" "desc desc" "demo button";column-gap:12px;padding:20px 0}
+ .serviceArt{width:76px;justify-self:end}
+ .servicePrice{justify-self:start;margin-top:5px;font-size:.875rem}
+ .servicePrice strong{font-size:1.23rem}
+ #servicios .cta{grid-area:button;margin-top:0;padding:9px 16px}
+ .services p{margin:11px 0 14px}
+ .sample{font-size:.875rem}
+ .remote{font-size:.875rem}
+}
+@media(max-width:500px){
+ .quoteExtras,.quoteSend{grid-template-columns:1fr;row-gap:0}
+ .quoteSend{row-gap:10px}
+ #quote{padding:16px}
+ #quote h2{letter-spacing:-.04em}
+}
+@media(max-width:365px){
+ .services li{column-gap:8px}
+ .serviceArt{width:65px}
+ #servicios .cta{padding:8px 13px}
+ .sample{gap:6px}
+}
