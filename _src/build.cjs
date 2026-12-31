@@ -15,6 +15,7 @@ function write(file,text){
 const js=async(src,module=false)=>(await minify(src,{module,ecma:2020,format:{comments:/^!/}})).code
 const words=require('./en.json')
 const loc=require('./localize.cjs')(key=>Object.hasOwn(words,key)?words[key]:undefined)
+const summaries=require('./summaries.json')
 const all=require('./projects.json'),icons=require('./icons.json')
 const spanish=require('../cases.js'),english=require('./cases-en.cjs')
 const origin='https://zreyter.com'
@@ -95,8 +96,8 @@ async function build(){
    .replace('<button id="caseClose"',seo.localeLink(en,(en?'/':'/en/')+'#proyectos')+'<button id="caseClose"')
   await emit(home.slice(1)+'index.html',seo.head(main,{
    en,esPath:'/',enPath:'/en/',localeScript,kind:'profile',
-   title:en?'Jose Efren Quintanilla Morales | Networking, AWS & IoT':'Jose Efren Quintanilla Morales | Redes, AWS e IoT',
-   description:en?'Explore my networking, AWS and IoT projects, interactive demos and freelance services in web development, Python automation and bug fixes. Based in Pachuca, Mexico.':'Conoce mis proyectos de redes, AWS e IoT, sus demos interactivas y mis servicios freelance de desarrollo web, automatización con Python y corrección de errores en Pachuca.',
+   title:en?'Zreyter | Jose Efren Quintanilla Morales — Networking, AWS & IoT':'Zreyter | Jose Efren Quintanilla Morales — Redes, AWS e IoT',
+   description:en?'Professional portfolio of Jose Efren Quintanilla Morales, also known as Zreyter. Explore networking, telecommunications, AWS, IoT and software projects.':'Portafolio profesional de Jose Efren Quintanilla Morales, conocido como Zreyter. Proyectos de redes, telecomunicaciones, AWS, IoT y desarrollo de software.',
    items:projects.map(({name,slug})=>({name,url:origin+pathFor(en,slug)}))
   }))
   // Separate, canonical HTML documents support search, sharing, direct entry
@@ -109,9 +110,12 @@ async function build(){
   const demo=section(/<dialog id="demo"[\s\S]*?<\/dialog>/)
   const frame=section(/<dialog id="caseStudy"[\s\S]*?<\/dialog>/)
   for(const [i,p] of projects.entries()){
-   const {slug,name,category,stack,description}=p,info=data[slug]
+   const {slug,name,category,stack}=p,info=data[slug]
+   // Keep search snippets separate from the short descriptions on the cards.
+   const description=summaries[slug]?.[en?'en':'es']
+   if(!description)throw Error('Missing project summary for '+slug)
    const focus={'papas-rex':en?'Orders and sales':'Pedidos y ventas',trackpet:en?'Lost pet research':'Investigación sobre mascotas',snort:en?'Network alerts':'Alertas de red'}[slug]
-   const pageTitle=(focus?name+' · '+focus:name)+' | Jose Efren Quintanilla Morales'
+   const pageTitle=(focus?name+' · '+focus:name)+' | Zreyter'
    const next=projects[(i+1)%projects.length],url=pathFor(en,slug)
    const links=info.repo?'https://github.com/Zreyter/'+info.repo:''
    const visual='<ol>'+info.steps.map(([a,b])=>'<li>'+a+'<span>'+b+'</span></li>').join('')+'</ol>'

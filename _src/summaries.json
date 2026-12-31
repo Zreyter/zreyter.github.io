@@ -1,0 +1,62 @@
+{
+  "excavadora": {
+    "es": "Cómo integró Zreyter 13 comandos en una excavadora IoT con FastAPI y ESP8266. El panel distingue entre una orden enviada y una confirmada por la placa.",
+    "en": "See how Zreyter connected 13 excavator controls to an ESP8266 through FastAPI. The dashboard separates sent commands from device acknowledgments."
+  },
+  "papas-rex": {
+    "es": "Papas Rex es un sistema de pedidos para un negocio de comida. Zreyter desarrolló el catálogo, el carrito, el registro de clientes y el panel de ventas.",
+    "en": "Papas Rex handles orders for a small food business. Zreyter built its catalog, shopping cart, customer registration and sales dashboard."
+  },
+  "laberinto": {
+    "es": "¿Todos los laberintos tienen salida? Zreyter comprobó en 100 mapas que la entrada, los pasillos y el centro estuvieran conectados en este juego en equipo.",
+    "en": "Can every maze be solved? For this team project, Zreyter checked that the entrance, corridors and center were connected across 100 maps."
+  },
+  "usuarios": {
+    "es": "Zreyter implementó una API de usuarios con notificaciones en tiempo real. Prueba altas y bajas con datos ficticios y observa los eventos que recibe el cliente.",
+    "en": "Zreyter built a user management API with real-time notifications. Add and remove sample users to see the events a subscribed client receives."
+  },
+  "escalamiento": {
+    "es": "Zreyter diseñó un laboratorio para comparar una instancia EC2 con tres detrás de un balanceador de carga. Consulta los nueve casos probados en local.",
+    "en": "Zreyter designed a lab to compare a single EC2 instance with three behind a load balancer. Explore the nine routing and server cases tested locally."
+  },
+  "terrario": {
+    "es": "Del sensor a la gráfica. Zreyter conectó un STM32 a un panel de escritorio por UART para monitorear un terrario y exportar las lecturas a CSV.",
+    "en": "From sensor to chart, Zreyter connected an STM32 to a desktop dashboard over UART to monitor a terrarium and export sensor readings as CSV."
+  },
+  "analizador": {
+    "es": "Del código al árbol de sintaxis con Python y PLY. Zreyter explica cómo reconstruyó parte del analizador y probó la precedencia de operadores y los errores.",
+    "en": "From source code to a syntax tree with Python and PLY. Zreyter explains how he rebuilt part of the parser and tested operator precedence and error handling."
+  },
+  "persecucion": {
+    "es": "En este juego con Python y Pygame, Zreyter trabajó en la lógica que hace que los enemigos dejen de patrullar y persigan al jugador cuando se acerca.",
+    "en": "In this Python and Pygame project, Zreyter worked on the logic that switches enemies from patrol to pursuit as the player gets closer."
+  },
+  "trackpet": {
+    "es": "TrackPet propone localizar mascotas mediante reportes de avistamientos. Conoce la investigación y la documentación técnica que aportó Zreyter al equipo.",
+    "en": "TrackPet is a team proposal for finding lost pets through sighting reports. Explore Zreyter’s research and technical documentation for the project."
+  },
+  "snort": {
+    "es": "Análisis de alertas de Snort en Windows. Zreyter explica cómo interpretar las reglas y propone ocho eventos simulados con tráfico DNS, SSH e ICMP.",
+    "en": "Learn how Zreyter interpreted Snort rules on Windows and review eight simulated network events involving DNS, SSH and ICMP traffic."
+  },
+  "redes": {
+    "es": "Zreyter configuró tres VLAN, una troncal 802.1Q y OSPF para conectar dos sedes. Sigue un paquete y observa qué cambia al perder una ruta.",
+    "en": "Zreyter configured three VLANs, an 802.1Q trunk and OSPF to connect two sites. Follow a packet and see what happens when a route disappears."
+  },
+  "subredes": {
+    "es": "Cómo distribuyó Zreyter una red IPv4 entre aulas, laboratorio y oficinas con VLSM. Revisa el cálculo de los bloques /25, /26 y /27 y el espacio libre.",
+    "en": "See how Zreyter used VLSM to split an IPv4 network among classrooms, a lab and offices. Review the /25, /26 and /27 blocks and the remaining addresses."
+  },
+  "cine": {
+    "es": "Zreyter participó en el desarrollo de una API REST en C# para registrar y consultar sucursales de cine. Prueba cómo distingue nombres y URL duplicados.",
+    "en": "Zreyter helped build a C# REST API for registering and looking up cinema locations. See how it handles duplicate names and URLs."
+  },
+  "isp": {
+    "es": "¿Alcanza un bloque IPv4 /14 para 235,000 hogares? Consulta el plan de Zreyter para un proveedor de internet y la reserva de direcciones para sus servicios.",
+    "en": "Can an IPv4 /14 block serve 235,000 homes? Explore Zreyter’s ISP address plan, including the addresses reserved for infrastructure and network services."
+  },
+  "fpga": {
+    "es": "Zreyter implementó un divisor de frecuencia y un contador en VHDL para una Tang Nano. El equipo verificó la señal en un osciloscopio. No se reprodujo audio.",
+    "en": "Zreyter implemented a VHDL clock divider and counter on a Tang Nano FPGA. The team checked the signal on an oscilloscope. Audio playback was not achieved."
+  }
+}

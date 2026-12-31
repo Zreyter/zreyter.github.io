@@ -1,7 +1,7 @@
 // Emit static and reciprocal links for both language versions.
 const escape=t=>String(t).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const person='Jose Efren Quintanilla Morales'
-const author={'@type':'Person','@id':'https://zreyter.com/#jose-efren',name:person,url:'https://zreyter.com/',sameAs:['https://github.com/Zreyter','https://www.linkedin.com/in/jose-efren-quintanilla-morales/'],knowsAbout:['OSPF','IPv6','AWS','IoT','Python']}
+const author={'@type':'Person','@id':'https://zreyter.com/#jose-efren',name:person,alternateName:'Zreyter',url:'https://zreyter.com/',sameAs:['https://github.com/Zreyter','https://www.linkedin.com/in/jose-efren-quintanilla-morales/'],knowsAbout:['OSPF','IPv6','AWS','IoT','Python']}
 function localeLink(en,path){
  const label=en?'Cambiar a español':'Switch to English'
  const code=en?'es':'en'
@@ -14,8 +14,8 @@ module.exports=function discovery(origin,brand,write){
   if(pages.has(url))throw Error('Duplicate URL '+url)
   pages.set(url,{es,eng})
   const image=origin+'/q54.png'
-  const site={'@type':'WebSite','@id':origin+'/#website',url:origin+'/',name:brand,inLanguage:['es-MX','en'],creator:{'@id':author['@id']}}
   const ref={'@id':author['@id']}
+  const site={'@type':'WebSite','@id':origin+'/#website',url:origin+'/',name:brand,inLanguage:['es-MX','en'],creator:ref,publisher:ref}
   const page={'@type':kind==='profile'?'ProfilePage':items.length?'CollectionPage':'WebPage','@id':url+'#page',url,inLanguage:lang,name:title,description,image,isPartOf:{'@id':site['@id']},author:ref}
   const graph=[author,site,page]
   if(kind==='profile')page.mainEntity=ref
@@ -33,7 +33,7 @@ module.exports=function discovery(origin,brand,write){
    page.breadcrumb={'@id':crumb['@id']};graph.push(crumb)
   }
   const meta=`<title>${escape(title)}</title>
-<meta name="description" content="${escape(description)}"><meta name="author" content="${person}">
+<meta name="description" content="${escape(description)}"><meta name="author" content="${person} (${author.alternateName})">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="${url}">
 <link rel="alternate" hreflang="es" href="${es}"><link rel="alternate" hreflang="en" href="${eng}"><link rel="alternate" hreflang="x-default" href="${es}">
